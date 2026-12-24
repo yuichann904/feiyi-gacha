@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+scores.json
+scores.bak.json
+server.py
+sync.py
+_*.js
+_*.py

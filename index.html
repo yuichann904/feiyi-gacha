@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>非遗盲盒 · 专题05</title>
+<style>
+:root{
+  --bg:#f4eddf; --panel:#fffcf5; --panel2:#f9f2e4;
+  --line:rgba(120,88,52,.22); --line-soft:rgba(120,88,52,.12);
+  --ink:#26201a; --muted:#6c6153; --dim:#9c8e7a;
+  --red:#a63024; --red-d:#87241a; --red-t:rgba(166,48,36,.09);
+  --gold:#b8893c; --gold-l:#e6c98b; --jade:#2f6b5f; --jade-t:rgba(47,107,95,.1);
+  --ink2:#3b332a;
+  --shadow:0 2px 6px rgba(60,42,20,.05),0 12px 30px rgba(60,42,20,.08);
+  --dock-h:76px;
+  --font:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --serif:"Songti SC","STSong","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55;
+  min-height:100dvh;padding-bottom:calc(var(--dock-h) + 24px + env(safe-area-inset-bottom));
+  background-image:
+    radial-gradient(700px 400px at 12% -8%,rgba(184,137,60,.12),transparent 65%),
+    radial-gradient(600px 380px at 90% 4%,rgba(166,48,36,.06),transparent 65%),
+    radial-gradient(1.5px 1.5px at 16% 20%,rgba(184,137,60,.35) 50%,transparent 52%),
+    radial-gradient(1.5px 1.5px at 80% 30%,rgba(166,48,36,.25) 50%,transparent 52%),
+    radial-gradient(1.5px 1.5px at 34% 82%,rgba(184,137,60,.3) 50%,transparent 52%);
+  background-size:auto,auto,320px 320px,320px 320px,280px 280px}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+/* 顶栏 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0 12px;border-bottom:3px double var(--red)}
+.logo{display:flex;align-items:center;gap:11px;color:var(--ink)}
+.seal{width:38px;height:38px;border:2px solid var(--red);border-radius:4px;color:var(--red);display:grid;place-items:center;font-family:var(--serif);font-size:14px;font-weight:700;line-height:1.05;text-align:center;transform:rotate(-4deg);box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 3px rgba(166,48,36,.3)}
+.logo b{font-family:var(--serif);font-size:21px;letter-spacing:.06em;display:block}
+.logo b em{font-style:normal;color:var(--red)}
+.logo small{display:block;font-size:11px;color:var(--muted);letter-spacing:.05em}
+.top-right{display:flex;align-items:center;gap:8px}
+.pt-chip{display:flex;align-items:center;gap:6px;border:1px solid rgba(184,137,60,.35);background:#fdf7ea;border-radius:20px;padding:5px 13px;font-size:12px;color:var(--muted)}
+.pt-chip .coin{width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:11px;font-weight:700}
+.pt-chip b{color:var(--red);font-size:14px}
+.nav-pill{appearance:none;border:1px solid var(--red);background:var(--red);color:#fff;font-family:inherit;font-size:13px;padding:6px 15px;border-radius:18px;cursor:pointer}
+.nav-pill:hover{background:var(--red-d)}
+.reset-top{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-family:inherit;font-size:12px;padding:6px 12px;border-radius:18px;cursor:pointer;transition:.2s}
+.reset-top:hover{border-color:var(--red);color:var(--red)}
+.tabs{display:flex;gap:6px;margin:10px 0 14px}
+.tabs button{appearance:none;border:1px solid transparent;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;padding:6px 16px;border-radius:18px;cursor:pointer;transition:.15s}
+.tabs button:hover{color:var(--red)}
+.tabs button.on{background:var(--red-t);color:var(--red);border-color:rgba(166,48,36,.22);font-weight:700}
+/* 卡包筛选 */
+.packs{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.pack-chip{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-family:inherit;font-size:12px;padding:5px 13px;border-radius:18px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.pack-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.pack-chip.on{background:var(--ink2);color:#fff;border-color:var(--ink2)}
+.pack-chip.on::before{background:var(--gold-l)}
+.lead{text-align:center;color:var(--muted);font-size:13px;margin:0 0 12px}
+.lead b{color:var(--ink)}
+/* 中国风卡包舞台 */
+.stage{position:relative;min-height:320px;border-radius:8px;overflow:hidden;display:grid;place-items:center;cursor:pointer;
+  background:radial-gradient(ellipse at 50% 52%,#fffcf5 0%,#f6ebd6 52%,#ecdcbf 100%);
+  box-shadow:var(--shadow);border:1px solid var(--line)}
+.stage::before{content:"";position:absolute;inset:9px;border:1px solid rgba(184,137,60,.35);pointer-events:none;z-index:4}
+.stage::after{content:"";position:absolute;inset:14px;border:1px dashed rgba(166,48,36,.18);pointer-events:none;z-index:4}
+.corner{position:absolute;width:22px;height:22px;z-index:5;pointer-events:none}
+.corner.tl{left:16px;top:16px;border-left:2px solid var(--red);border-top:2px solid var(--red)}
+.corner.tr{right:16px;top:16px;border-right:2px solid var(--red);border-top:2px solid var(--red)}
+.corner.bl{left:16px;bottom:16px;border-left:2px solid var(--red);border-bottom:2px solid var(--red)}
+.corner.br{right:16px;bottom:16px;border-right:2px solid var(--red);border-bottom:2px solid var(--red)}
+.rays{position:absolute;width:760px;height:760px;left:50%;top:50%;transform:translate(-50%,-50%);
+  background:repeating-conic-gradient(from 0deg,rgba(184,137,60,.22) 0deg 5deg,transparent 5deg 14deg);
+  -webkit-mask-image:radial-gradient(circle,rgba(0,0,0,.95) 10%,rgba(0,0,0,.35) 46%,transparent 68%);
+  mask-image:radial-gradient(circle,rgba(0,0,0,.95) 10%,rgba(0,0,0,.35) 46%,transparent 68%);
+  animation:spin 52s linear infinite;pointer-events:none}
+.halo{position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(230,201,139,.55),rgba(184,137,60,.12) 58%,transparent 72%);filter:blur(8px);animation:breathe 3.6s ease-in-out infinite;pointer-events:none}
+.sparkles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sparkles i{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 7px var(--gold-l);animation:twinkle 3s ease-in-out infinite}
+.pack-btn{position:relative;z-index:3;appearance:none;border:none;background:transparent;cursor:pointer;padding:0;animation:float 3.4s ease-in-out infinite;filter:drop-shadow(0 12px 16px rgba(60,40,15,.2))}
+.pack-btn:hover{transform:scale(1.04)}
+.pack-btn.burst{animation:packTap .5s cubic-bezier(.22,1,.36,1) both}
+.pack-btn svg{width:146px;height:192px;display:block}
+/* 信息卡 */
+.info-card{margin:14px auto 0;max-width:660px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 20px;box-shadow:var(--shadow)}
+.info-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.info-row p{margin:0;font-size:13px;color:var(--muted)}
+.info-row p b{color:var(--red);font-size:15px}
+.link{appearance:none;border:none;background:transparent;color:var(--red);font-family:inherit;font-size:12px;cursor:pointer;font-weight:600}
+.progress{height:5px;background:#ece1cc;border-radius:3px;overflow:hidden;margin:10px 0 9px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .5s}
+.odds{display:flex;gap:7px;flex-wrap:wrap;align-items:center;font-size:11px}
+.odds span{padding:2px 8px;border-radius:3px;font-weight:700}
+.o-n{background:#e9e6df;color:#6b655b}.o-r{background:#e3eee9;color:#2f6b5f}
+.o-sr{background:#f8eed8;color:#9c6e1e}.o-ssr{background:#f6e4df;color:#a63024}
+/* 卡片通用 */
+.gcard{position:relative;border-radius:8px;background:linear-gradient(165deg,#fffdf8,#f8f0df);border:2px solid #d8c8ac;padding:13px 10px 12px;text-align:center;overflow:hidden;animation:cardRise .5s cubic-bezier(.2,.9,.3,1) both;box-shadow:0 5px 16px rgba(60,42,20,.08);cursor:pointer}
+.gcard::before{content:"";position:absolute;inset:4px;border:1px solid rgba(184,137,60,.28);border-radius:4px;pointer-events:none}
+.gcard.r-R{border-color:var(--jade);background:linear-gradient(165deg,#fffdf8,#ebf3ee)}
+.gcard.r-SR{border-color:var(--gold);background:linear-gradient(165deg,#fffdf6,#f9eed4);box-shadow:0 8px 22px rgba(184,137,60,.2)}
+.gcard.r-SSR{border-color:var(--red);background:linear-gradient(165deg,#fffbf7,#f7e5dc);box-shadow:0 10px 26px rgba(166,48,36,.22)}
+.gcard .rr{position:absolute;left:9px;top:8px;font-size:10px;font-weight:800;letter-spacing:.05em;padding:2px 7px;border-radius:3px;background:#e9e6df;color:#6b655b;font-family:var(--serif)}
+.gcard.r-R .rr{background:#e3eee9;color:#2f6b5f}.gcard.r-SR .rr{background:#f8eed8;color:#9c6e1e}.gcard.r-SSR .rr{background:#f6e4df;color:#a63024}
+.gcard .new{position:absolute;right:9px;top:8px;font-size:10px;font-weight:700;color:#fff;background:var(--red);border-radius:3px;padding:2px 6px}
+.gcard .no{position:absolute;right:9px;bottom:8px;font-size:9px;color:var(--dim)}
+.motif{width:92px;height:92px;margin:16px auto 5px;border-radius:50%;background:radial-gradient(circle,#fffdf8,#f5ead6);border:1px solid rgba(184,137,60,.28);display:grid;place-items:center;position:relative;z-index:1}
+.motif .glyph{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border:1.5px solid var(--red);background:var(--panel);color:var(--red);font-family:var(--serif);font-size:12px;font-weight:700;display:grid;place-items:center;border-radius:2px;transform:rotate(-7deg);box-shadow:0 1px 3px rgba(60,42,20,.12);line-height:1}
+.gcard.r-SR .motif,.gcard.r-SSR .motif{box-shadow:0 0 0 4px rgba(184,137,60,.15)}
+.gcard.r-SSR .motif{box-shadow:0 0 0 5px rgba(166,48,36,.12)}
+.motif svg{width:70px;height:70px}
+.gcard b{font-family:var(--serif);font-size:18px;display:block;letter-spacing:.04em}
+.gcard .cat{font-size:10px;color:var(--muted);display:block;margin:2px 0 6px}
+.gcard .peek{font-size:10px;color:var(--muted);line-height:1.45;border-top:1px dashed var(--line);padding-top:6px;min-height:40px}
+.gcard.sel{box-shadow:0 0 0 3px rgba(166,48,36,.25),0 8px 20px rgba(60,42,20,.14)}
+/* 抽卡弹窗 */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:18px;overflow-y:auto}
+.modal-backdrop{position:fixed;inset:0;background:rgba(28,21,15,.58);backdrop-filter:blur(7px);animation:fadeIn .38s cubic-bezier(.16,1,.3,1) both}
+.modal-window{position:relative;max-width:620px;width:100%;background:var(--bg);border:1px solid rgba(184,137,60,.45);border-radius:10px;padding:22px 26px 22px;box-shadow:0 28px 80px rgba(0,0,0,.34);animation:modalIn .58s cubic-bezier(.16,1,.3,1) both;overflow:hidden;will-change:transform,opacity}
+.modal-window::before{content:"";position:absolute;inset:7px;border:1px solid rgba(166,48,36,.2);pointer-events:none}
+.modal-rays{position:absolute;left:50%;top:110px;width:720px;height:720px;transform:translate(-50%,-50%);
+  background:repeating-conic-gradient(from 0deg,rgba(184,137,60,.22) 0deg 6deg,transparent 6deg 15deg);
+  -webkit-mask-image:radial-gradient(circle,rgba(0,0,0,.9) 8%,transparent 55%);
+  mask-image:radial-gradient(circle,rgba(0,0,0,.9) 8%,transparent 55%);
+  animation:raysIn .9s cubic-bezier(.16,1,.3,1) both, spin 56s linear infinite;pointer-events:none}
+.modal-head{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;animation:fadeUp .45s cubic-bezier(.16,1,.3,1) .06s both}
+.modal-head h2{font-family:var(--serif);font-size:20px;margin:0;letter-spacing:.06em}
+.modal-close{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-family:inherit;font-size:12px;padding:4px 12px;border-radius:3px;cursor:pointer;transition:.2s}
+.modal-close:hover{color:var(--red);border-color:var(--red)}
+.modal-stage{position:relative;z-index:2;display:grid;place-items:center;gap:12px;perspective:900px}
+.modal-grid{display:grid;grid-template-columns:232px;justify-content:center;width:100%}
+.modal-grid .gcard{cursor:pointer;animation:cardReveal .68s cubic-bezier(.16,1,.3,1) .12s both;will-change:transform,opacity}
+.modal-grid .motif{width:126px;height:126px}
+.modal-grid .motif svg{width:96px;height:96px}
+.modal-grid .gcard b{font-size:24px}
+.modal-grid .gcard .peek{font-size:11px;min-height:50px}
+/* 文化小课堂 */
+.lesson{position:relative;z-index:2;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;padding:16px 20px;box-shadow:0 3px 12px rgba(60,42,20,.05);animation:fadeUp .55s cubic-bezier(.16,1,.3,1) .24s both}
+.lesson-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.lesson-top h3{font-family:var(--serif);font-size:20px;margin:0}
+.lesson-top .tag{font-size:11px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);padding:2px 9px;border-radius:3px}
+.lesson-row{margin-top:8px;font-size:13px}
+.lesson-row .label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--red);background:var(--red-t);padding:2px 8px;border-radius:3px;margin-right:8px}
+.lesson-quote{font-family:var(--serif);font-size:17px;color:var(--ink);margin:6px 0 2px}
+.lesson-src{font-size:11px;color:var(--dim)}
+.lesson-tip{font-size:12px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.modal-actions{position:relative;z-index:2;display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;animation:fadeUp .5s cubic-bezier(.16,1,.3,1) .32s both}
+.modal-actions .btn.main{flex:1}
+/* 抽卡瞬间光效 */
+.stage-flash{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 50%,rgba(255,246,222,.9),rgba(230,201,139,.32) 40%,transparent 72%)}
+.stage-flash.go{animation:stageFlash .6s cubic-bezier(.16,1,.3,1) both}
+.stage-flash.ssr{background:radial-gradient(circle at 50% 50%,rgba(255,250,232,.98),rgba(230,176,92,.52) 36%,rgba(166,48,36,.2) 58%,transparent 78%)}
+.pack-wave{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;
+  border:2px solid rgba(184,137,60,.72);z-index:2;pointer-events:none;opacity:0}
+.pack-wave.go{animation:packWave .68s cubic-bezier(.16,1,.3,1) both}
+.pack-wave.ssr{border-color:rgba(166,48,36,.78);box-shadow:0 0 28px rgba(184,137,60,.55),inset 0 0 20px rgba(230,201,139,.35)}
+/* 卡面流光：仅抽卡结果，图鉴不参与 */
+.gcard::after{content:"";position:absolute;inset:-40% -70%;pointer-events:none;z-index:3;
+  background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.62) 50%,transparent 58%);
+  transform:translateX(-70%);opacity:0}
+.modal-grid:not(.z-grid) .gcard::after{animation:cardSweep .9s cubic-bezier(.16,1,.3,1) .26s both}
+.modal-grid:not(.z-grid) .gcard.r-SR::after{animation:cardSweep .9s cubic-bezier(.16,1,.3,1) .22s both,cardSweepLoop 3.6s ease-in-out 1.2s infinite}
+.modal-grid:not(.z-grid) .gcard.r-SSR::after{animation:cardSweep .85s cubic-bezier(.16,1,.3,1) .18s both,cardSweepLoop 2.5s ease-in-out 1.1s infinite}
+/* SR / SSR 卡面光晕与入场 */
+.modal-grid:not(.z-grid) .gcard.r-SR.aura{border-color:var(--gold);box-shadow:0 8px 26px rgba(184,137,60,.32);
+  animation:cardRevealSR .76s cubic-bezier(.16,1,.3,1) .1s both,srGlow 3.2s ease-in-out 1s infinite}
+.modal-grid:not(.z-grid) .gcard.r-SSR.aura{border-color:var(--red);box-shadow:0 12px 34px rgba(166,48,36,.34);
+  animation:cardRevealSSR .88s cubic-bezier(.16,1,.3,1) .08s both,ssrGlow 2.6s ease-in-out 1.1s infinite}
+.gcard.r-SR.aura::before{border-color:rgba(184,137,60,.7)}
+.gcard.r-SSR.aura::before{border-color:rgba(184,137,60,.85)}
+.modal-window.sr .modal-rays{background:repeating-conic-gradient(from 0deg,rgba(184,137,60,.3) 0deg 6deg,transparent 6deg 14deg);animation:raysIn .9s cubic-bezier(.16,1,.3,1) both,spin 34s linear infinite}
+.modal-window.ssr .modal-rays{background:repeating-conic-gradient(from 0deg,rgba(230,178,88,.36) 0deg 5deg,rgba(166,48,36,.09) 5deg 8deg,transparent 8deg 15deg);animation:raysIn .9s cubic-bezier(.16,1,.3,1) both,spin 22s linear infinite}
+.modal-window.ssr{box-shadow:0 28px 92px rgba(166,48,36,.34),0 0 0 1px rgba(184,137,60,.45)}
+/* 稀有度横幅与金箔粒子 */
+.rare-banner{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:12px;
+  font-family:var(--serif);font-size:13px;font-weight:700;letter-spacing:.24em;margin:0 0 12px;
+  animation:fadeUp .55s cubic-bezier(.16,1,.3,1) .16s both}
+.rare-banner.sr{color:#9c6e1e}
+.rare-banner.ssr{color:var(--red);text-shadow:0 0 12px rgba(230,201,139,.8)}
+.rare-banner::before,.rare-banner::after{content:"";height:1px;width:68px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.confetti{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;width:6px;height:6px;border-radius:1px;opacity:0;
+  background:linear-gradient(135deg,#f6dfaa,#b8893c);box-shadow:0 0 7px rgba(230,201,139,.75)}
+/* 清空确认弹窗与轻提示 */
+.confirm-card{position:relative;z-index:2;max-width:360px;width:100%;background:var(--panel);border:1px solid rgba(166,48,36,.35);border-radius:10px;padding:24px 24px 20px;box-shadow:0 24px 70px rgba(0,0,0,.3);animation:modalIn .42s cubic-bezier(.16,1,.3,1) both}
+.confirm-card h3{font-family:var(--serif);font-size:20px;margin:0 0 8px;letter-spacing:.06em}
+.confirm-card p{margin:0 0 18px;font-size:13px;color:var(--muted);line-height:1.6}
+.confirm-actions{display:flex;gap:10px}
+.confirm-actions .btn{flex:1;padding:9px 14px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:calc(var(--dock-h) + 22px);transform:translateX(-50%);z-index:90;
+  background:var(--ink2);color:#fffcf5;font-size:13px;padding:9px 18px;border-radius:20px;
+  box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none;opacity:0;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{animation:toastIn 2.6s cubic-bezier(.16,1,.3,1) both}
+@keyframes toastIn{0%{opacity:0;transform:translate(-50%,12px)}12%,78%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
+/* 图鉴 */
+.z-box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px 22px;box-shadow:var(--shadow)}
+.z-box h2{font-family:var(--serif);font-size:22px;margin:0 0 3px}
+.zbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.seg{display:flex;gap:4px;border:1px solid var(--line);border-radius:4px;padding:3px;background:var(--panel2)}
+.seg button{appearance:none;border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:12px;padding:5px 13px;border-radius:3px;cursor:pointer}
+.seg button.on{background:var(--red);color:#fff}
+.z-card.locked{opacity:.55;background:var(--panel2);cursor:default}
+.z-card.locked .motif{background:#f1e9da}
+/* 图鉴紧凑相册格 */
+.modal-grid.z-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important;gap:8px}
+.modal-grid.z-grid .gcard{padding:8px 6px}
+.modal-grid.z-grid .motif{width:58px;height:58px;margin:8px auto 3px}
+.modal-grid.z-grid .motif svg{width:46px;height:46px}
+.modal-grid.z-grid .glyph{width:16px;height:16px;font-size:9px;right:-1px;bottom:-1px}
+.modal-grid.z-grid .rr{font-size:9px;padding:1px 5px}
+.modal-grid.z-grid b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modal-grid.z-grid .cat{font-size:9px;margin:1px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modal-grid.z-grid .peek,.modal-grid.z-grid .no{display:none}
+/* 底部 dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(244,237,223,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.dock-in{max-width:900px;margin:0 auto;padding:11px 18px;display:flex;gap:10px;align-items:center}
+.btn{appearance:none;border:1px solid transparent;font-family:inherit;font-size:14px;padding:11px 22px;border-radius:6px;cursor:pointer;transition:.15s;font-weight:600}
+.btn.main{flex:1;background:linear-gradient(180deg,#b5382b,#8e241a);color:#fff;font-size:16px;box-shadow:0 4px 12px rgba(166,48,36,.24);border-color:var(--red-d)}
+.btn.main:hover{filter:brightness(1.07)}
+.btn.side{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.btn.side:hover{border-color:var(--gold);color:var(--red)}
+.btn.ghost{background:transparent;color:var(--muted);border-color:var(--line)}
+.btn:active{transform:translateY(1px)}
+footer{text-align:center;font-size:11px;color:var(--dim);margin-top:22px}
+[hidden]{display:none!important}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes raysIn{from{opacity:0;transform:translate(-50%,-50%) scale(.86)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes breathe{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes packTap{0%{transform:scale(1)}35%{transform:scale(.95)}70%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes modalIn{from{opacity:0;transform:translateY(30px) scale(.93)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes cardReveal{0%{opacity:0;transform:translateY(30px) scale(.92) rotateX(9deg)}60%{opacity:1}100%{opacity:1;transform:translateY(0) scale(1) rotateX(0)}}
+@keyframes cardRise{0%{opacity:0;transform:translateY(22px) scale(.94)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.3)}}
+@keyframes stageFlash{0%{opacity:0;transform:scale(.9)}28%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+@keyframes packWave{0%{opacity:0;transform:scale(.55)}25%{opacity:.85}100%{opacity:0;transform:scale(3.1)}}
+@keyframes cardSweep{0%{opacity:0;transform:translateX(-70%)}18%{opacity:1}100%{opacity:0;transform:translateX(70%)}}
+@keyframes cardSweepLoop{0%{opacity:0;transform:translateX(-70%)}12%{opacity:.85}45%,100%{opacity:0;transform:translateX(70%)}}
+@keyframes cardRevealSR{0%{opacity:0;transform:translateY(28px) scale(.9) rotateX(12deg)}65%{opacity:1;transform:translateY(-3px) scale(1.02) rotateX(0)}100%{opacity:1;transform:translateY(0) scale(1) rotateX(0)}}
+@keyframes cardRevealSSR{0%{opacity:0;transform:translateY(34px) scale(.84) rotateX(16deg) rotateZ(-2deg)}55%{opacity:1;transform:translateY(-7px) scale(1.05) rotateX(0) rotateZ(0)}78%{transform:translateY(2px) scale(.99)}100%{opacity:1;transform:translateY(0) scale(1) rotateX(0)}}
+@keyframes srGlow{0%,100%{box-shadow:0 8px 26px rgba(184,137,60,.28),0 0 0 0 rgba(184,137,60,0)}50%{box-shadow:0 10px 30px rgba(184,137,60,.4),0 0 22px 3px rgba(230,201,139,.28)}}
+@keyframes ssrGlow{0%,100%{box-shadow:0 12px 34px rgba(166,48,36,.3),0 0 0 0 rgba(184,137,60,0)}50%{box-shadow:0 14px 40px rgba(166,48,36,.42),0 0 32px 6px rgba(230,201,139,.45)}}
+@keyframes goldFall{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.6)}12%{opacity:1}80%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(1)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+@media(max-width:640px){
+  .wrap{padding:0 12px}.stage{min-height:285px}.pack-btn svg{width:126px;height:165px}
+  .modal-window{padding:18px 14px}.modal-grid{grid-template-columns:200px}.dock .side{padding:11px 10px;font-size:12px}
+  .top-right{gap:6px}.pt-chip small{display:none}.reset-top{padding:6px 10px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">
+      <div class="seal">专题<br>五</div>
+      <div><b>非遗<em>盲盒</em></b><small>文化自信与 AI 文化传播创新</small></div>
+    </div>
+    <div class="top-right">
+      <div class="pt-chip"><span class="coin">藏</span><b id="pt-count">0</b><small>/ 108 已收集</small></div>
+      <button class="nav-pill" id="top-go-zukan">图鉴</button>
+      <button class="reset-top" id="top-reset" title="清除全部收集数据，从头再来">重来</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-view="gacha" class="on">抽卡</button>
+    <button data-view="zukan">图鉴</button>
+  </nav>
+
+  <main class="view" id="view-gacha">
+    <div class="packs" id="packs"></div>
+    <p class="lead">拆开卡包，收集 <b>108 种非遗文化卡</b>。每抽必出新卡，附文化小知识与课程原句。</p>
+    <section class="stage" id="stage">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="rays"></div>
+      <div class="halo"></div>
+      <div class="sparkles" id="sparkles"></div>
+      <div class="stage-flash" id="stage-flash"></div>
+      <div class="pack-wave" id="pack-wave"></div>
+      <button class="pack-btn" id="pack-btn" aria-label="拆开卡包">
+        <svg viewBox="0 0 150 196" aria-hidden="true">
+          <defs>
+            <linearGradient id="pk" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c24738"/><stop offset=".5" stop-color="#a63024"/><stop offset="1" stop-color="#7d2018"/>
+            </linearGradient>
+            <linearGradient id="pk2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e6c98b"/><stop offset="1" stop-color="#b8893c"/>
+            </linearGradient>
+          </defs>
+          <rect x="20" y="46" width="110" height="136" rx="8" fill="url(#pk)" stroke="url(#pk2)" stroke-width="2.5"/>
+          <rect x="26" y="52" width="98" height="124" rx="4" fill="none" stroke="#e6c98b" stroke-opacity=".65" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <rect x="69" y="46" width="12" height="136" fill="url(#pk2)" fill-opacity=".9"/>
+          <rect x="20" y="96" width="110" height="11" fill="url(#pk2)" fill-opacity=".9"/>
+          <circle cx="75" cy="101" r="22" fill="#fffcf5" stroke="url(#pk2)" stroke-width="2.5"/>
+          <text x="75" y="109" text-anchor="middle" font-size="21" font-family="Songti SC,serif" font-weight="700" fill="#a63024">藏</text>
+          <path d="M50 46c0-20 50-20 50 0" fill="none" stroke="#e6c98b" stroke-width="3"/>
+          <text x="75" y="79" text-anchor="middle" font-size="9" letter-spacing="3" fill="#f7ead0" font-family="Songti SC,serif">非遗图鉴</text>
+          <text x="75" y="156" text-anchor="middle" font-size="10" letter-spacing="2" fill="#f7ead0" font-family="Songti SC,serif">专题五</text>
+        </svg>
+      </button>
+    </section>
+
+    <div class="info-card">
+      <div class="info-row">
+        <p>已收集 <b id="info-owned">0</b> / 108 种 · 累计拆包 <b id="info-draws">0</b> 次</p>
+        <div class="row"><button class="link" id="btn-history">抽卡记录 ›</button><button class="link" id="btn-go-zukan">图鉴 ›</button></div>
+      </div>
+      <div class="progress"><i id="info-bar"></i></div>
+      <div class="odds"><span class="o-ssr">SSR 4 张</span><span class="o-sr">SR 12 张</span><span class="o-r">R 32 张</span><span class="o-n">N 60 张</span><span style="color:var(--dim)">必出未收藏 · 稀有度按文化价值与出处完整度</span></div>
+      <div id="history-slot" hidden></div>
+    </div>
+  </main>
+
+  <main class="view" id="view-zukan" hidden>
+    <div class="z-box">
+      <h2>非遗图鉴</h2>
+      <p class="muted" id="z-progress" style="margin:0;color:var(--muted);font-size:12px">已收集 0 / 108</p>
+      <div class="progress"><i id="z-bar" style="width:0%"></i></div>
+      <div class="zbar">
+        <div class="seg" id="z-filter"><button data-f="all" class="on">全部</button><button data-f="own">已收集</button></div>
+        <button class="link" id="btn-reset">重置记录</button>
+      </div>
+      <div class="modal-grid z-grid" id="z-grid"></div>
+      <div id="z-detail"></div>
+    </div>
+  </main>
+
+  <footer>《新时代中国特色社会主义理论与实践》 · 专题五 文化自信与 AI 文化传播创新</footer>
+</div>
+
+<div class="dock">
+  <div class="dock-in">
+    <button class="btn main" id="pull1">抽一次</button>
+    <button class="btn side" id="dock-zukan">图鉴</button>
+  </div>
+</div>
+
+<!-- 抽卡结果弹窗 -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" id="modal-backdrop"></div>
+  <div class="modal-window" id="modal-window"></div>
+</div>
+
+<!-- 清空收集确认 -->
+<div class="modal" id="confirm" hidden>
+  <div class="modal-backdrop" id="cf-backdrop"></div>
+  <div class="confirm-card">
+    <h3>从头再来？</h3>
+    <p>将清空本机全部收集进度与抽卡记录，回到 0 / 108，清空后无法恢复。</p>
+    <div class="confirm-actions">
+      <button class="btn ghost" id="cf-no">取消</button>
+      <button class="btn main" id="cf-yes">确认清空</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* 课程原句全部逐字取自《专题05_文化自信与AI 文化传播创新.pptx》 */
+const QUOTES = [
+  { t:"文化兴国运兴，文化强民族强", s:"PPT 第 8 页 · 原文", tip:"文化自信是根：文化兴则国运兴，非遗的活态延续正是主体性的具体体现。" },
+  { t:"自信而开放：既讲清自己，也听得进别人。", s:"PPT 第 8 页 · 文化自信的边界", tip:"自信不是排外也不是虚无，讲清自己的技艺与来历，同时交流互鉴。" },
+  { t:"创新创造是文化的生命所在，是文化的本质特征。", s:"PPT 第 17 页 · 放大器与压平器", tip:"数字化不是把传统封存，而是为新的表达与创造打开空间。" },
+  { t:"让收藏在博物馆里的文物、陈列在广阔大地上的遗产、书写在古籍里的文字都活起来", s:"PPT 第 16 页 · 原文", tip:"「活起来」是数字非遗的目标：从静态陈列走向可感、可用的现场。" },
+  { t:"三维扫描：毫米级记录器型、纹样与残损，为修复留底账。", s:"PPT 第 16 页 · 非遗数字化技术栈", tip:"第一步不是加特效，而是把不可见的经验与细节转成可复现的数据。" },
+  { t:"动作捕捉：记录身段、手势与节奏，让「口传心授」可以回放。", s:"PPT 第 16 页 · 非遗数字化技术栈", tip:"技艺类非遗的关键在身体经验，记录动作才能留住师徒相授的细节。" },
+  { t:"数字孪生：为古建与遗址建立可计算的镜像，支持监测推演。", s:"PPT 第 16 页 · 非遗数字化技术栈", tip:"营造类遗产需要长期监测与推演，数字镜像是保护与研究的工具。" },
+  { t:"VR 复原：让观众进入历史场景，把「参观」变成「在场」。", s:"PPT 第 16 页 · 非遗数字化技术栈", tip:"传播方式变了，人与文化的关系也从旁观变成沉浸式的在场。" },
+  { t:"保护第一，但活态传承才是真保护", s:"PPT 第 21 页 · 四种说法辨析", tip:"保护不等于封存：有人继续做、继续用、继续教，传统才真正活着。" },
+  { t:"技术不中立：数据与目标函数都含价值", s:"PPT 第 21 页 · 四种说法辨析", tip:"收录哪些非遗、按什么排序，本身就是价值选择，不能交给工具自行决定。" },
+  { t:"到达不等于认同，刷屏也可能是反噬", s:"PPT 第 21 页 · 四种说法辨析", tip:"传播看的不是曝光量，而是是否真正被理解、被记住、被认同。" },
+  { t:"生成可以自动，判断不能自动", s:"PPT 第 21 页 · 四种说法辨析", tip:"内容生产可以借力技术，文化判断与价值把关必须由人完成。" },
+  { t:"技术可生成内容，不能生成判断，把关权不能外包。", s:"PPT 第 27 页 · 三个关键词「价值」", tip:"价值引领是魂：把「根脉」讲准，把「价值」守住，技术才能为文化所用。" },
+  { t:"自信来自文化主体性，来自三种文化的整体。", s:"PPT 第 27 页 · 三个关键词「根脉」", tip:"从一件具体非遗出发，理解中华优秀传统文化、革命文化与社会主义先进文化的整体。" },
+  { t:"传播的终点不是发布而是被理解，要精准、分众、可译。", s:"PPT 第 27 页 · 三个关键词「抵达」", tip:"讲清一项技艺的来历与含义，才谈得上有文化抵达。" },
+  { t:"把静态展陈变成可交互的现场", s:"PPT 第 17 页 · 技术放大了什么", tip:"技术放大了表达力：展柜里的物件可以变成能点、能听、能参与的体验。" },
+  { t:"把方言、唱腔、工序记录成数据", s:"PPT 第 17 页 · 技术放大了什么", tip:"声音与工序一旦被记录，就有机会被检索、学习与传承下去。" },
+  { t:"把地方性知识接入全球检索", s:"PPT 第 17 页 · 技术放大了什么", tip:"地方性知识被看见，是文化平等交流的前提。" },
+  { t:"把一次展演变成可持续运营的 IP", s:"PPT 第 17 页 · 技术放大了什么", tip:"从一次性演出走向持续运营，才能让手艺人有稳定回报。" },
+  { t:"核心价值观是一个民族赖以维系的精神纽带，是一个国家共同的思想道德基础。", s:"PPT 第 12 页 · 原文", tip:"价值引领是魂：文化载体背后，是共同的价值追求与精神纽带。" },
+  { t:"讲好中国故事、传播好中国声音", s:"PPT 第 25 页 · 增强传播力影响力", tip:"每件非遗都是可讲的中国故事，关键是以理服人、以情动人、以我为主、融通中外。" }
+];
+/* 8 类非遗，共 108 张；每类配对应 PPT 原句，按卡序轮换 */
+const CATS = [
+  { name:"器物", motif:"qinghua", q:[4,3,2,9] },
+  { name:"纹样", motif:"dunhuang", q:[8,17,2,13] },
+  { name:"技艺", motif:"jianzhi", q:[5,16,8,12] },
+  { name:"戏曲", motif:"piying", q:[7,18,16,15] },
+  { name:"建筑", motif:"sunmao", q:[6,3,8,14] },
+  { name:"礼乐", motif:"bianzhong", q:[16,15,18,20] },
+  { name:"民俗", motif:"miaoxiu", q:[3,13,20,19] },
+  { name:"书画", motif:"shufa", q:[3,12,19,2] }
+];
+const PACKS = [{id:"all",name:"全部"}].concat(CATS.map((c,i)=>({id:"c"+i,name:c.name})));
+const RAW = [
+  // 器物 15
+  ["青花瓷","器物","以钴料在瓷胎绘纹，罩透明釉高温一次烧成"],
+  ["龙泉青瓷","器物","釉色如梅子青、粉青，以厚釉多次施釉著称"],
+  ["景德镇手工制瓷","器物","拉坯、利坯、施釉、画坯分工细密，工序繁复"],
+  ["宜兴紫砂壶","器物","用紫砂泥拍身筒成型，不施釉而重泥色肌理"],
+  ["德化白瓷","器物","胎釉洁白温润，素有「中国白」之誉"],
+  ["钧瓷","器物","窑变釉色自然天成，有「入窑一色，出窑万彩」之说"],
+  ["汝瓷","器物","天青釉色温润，开片如蟹爪细纹"],
+  ["定瓷","器物","白釉刻花、印花精细，芒口常以铜扣镶边"],
+  ["漆器髹饰","器物","以天然大漆多层髹涂，打磨推光成器"],
+  ["螺钿漆器","器物","将贝壳薄片镶嵌于漆面，随光线流转变色"],
+  ["景泰蓝","器物","铜胎掐丝填珐琅釉，再经烧蓝、磨光、镀金"],
+  ["花丝镶嵌","器物","以金银细丝编焊成纹，嵌以珠玉"],
+  ["玉器琢磨","器物","相玉取料、砣雕成形，讲究因材施艺"],
+  ["青铜铸造","器物","陶范合范浇铸，纹饰常见饕餮纹与云雷纹"],
+  ["琉璃烧制","器物","以石英砂等熔炼成器，博山琉璃久负盛名"],
+  // 纹样 14
+  ["敦煌藻井","纹样","窟顶层层叠涩的方形装饰，集莲花、飞天、卷草于一体"],
+  ["苗绣","纹样","以破线绣、锁绣等针法记录族群迁徙与神话记忆"],
+  ["云锦","纹样","南京织造，用金银线「妆花」织出华美纹样"],
+  ["蜀锦","纹样","成都织锦，经纬显花，历史可溯至汉代"],
+  ["宋锦","纹样","苏州织造，配色典雅，多用于书画装裱"],
+  ["缂丝","纹样","「通经断纬」逐色织就，花纹如雕镂"],
+  ["壮锦","纹样","以棉麻为经、丝线为纬，几何纹样鲜明"],
+  ["黎锦","纹样","海南黎族织锦，人形纹与蛙纹承载族群记忆"],
+  ["西兰卡普","纹样","土家织锦，反面挑织，色彩浓烈、图案对称"],
+  ["蓝印花布","纹样","以豆浆防染、靛蓝浸染，呈现清雅蓝白纹样"],
+  ["蜡染","纹样","以蜂蜡绘防染纹，浸靛后自然形成冰裂纹"],
+  ["夹缬","纹样","木板夹持防染，形成对称工整的花纹"],
+  ["团花剪纸纹","纹样","多次对折剪成圆形对称花纹，多用于节庆张贴"],
+  ["木版年画纹","纹样","木版套色印制，门神、灶王与吉庆题材为主"],
+  // 技艺 15
+  ["剪纸","技艺","以剪、刻技法在纸上镂空造型，常见于窗花与节俗"],
+  ["皮影戏","技艺","兽皮镂雕成影人，以灯影配唱腔演绎故事"],
+  ["榫卯","技艺","木构件凹凸咬合连接，不用钉胶而稳固耐用"],
+  ["宣纸制作","技艺","青檀皮与沙田稻草经蒸煮、舂捣、捞纸成幅"],
+  ["竹编","技艺","剖竹成篾，经纬交织编成器用与摆件"],
+  ["柳编","技艺","以柳条编织筐篮，柔韧耐用、就地取材"],
+  ["草编","技艺","以蒲草、麦秆编成席、帽与日用器物"],
+  ["苏绣","技艺","针法细腻，劈丝配色讲究平、齐、细、密"],
+  ["湘绣","技艺","以掺针见长，狮虎题材生动传神"],
+  ["粤绣","技艺","善用金线与孔雀羽线，构图饱满热烈"],
+  ["蜀绣","技艺","针脚工整，以晕针、滚针等针法著称"],
+  ["手工制茶","技艺","采青、萎凋、杀青、揉捻、干燥，造就各地茶香"],
+  ["手工造纸","技艺","抄纸、压榨、揭纸，留住植物纤维的自然肌理"],
+  ["活字印刷","技艺","反字单字排版，刷墨覆纸拓印成文"],
+  ["风筝制作","技艺","扎、糊、绘、放四艺，讲究骨架与风力平衡"],
+  // 戏曲 13
+  ["京剧","戏曲","唱念做打兼具，脸谱与行当程式鲜明"],
+  ["昆曲","戏曲","曲词典雅、水磨腔婉转，被誉为「百戏之祖」"],
+  ["越剧","戏曲","唱腔柔美清丽，多演绎才子佳人题材"],
+  ["豫剧","戏曲","唱腔铿锵质朴，流行于中原地区"],
+  ["黄梅戏","戏曲","曲调明快流畅，生活气息浓厚"],
+  ["川剧变脸","戏曲","以扯脸、抹脸等技法瞬间变换面部妆容"],
+  ["秦腔","戏曲","高亢激越，梆子击节，西北特色鲜明"],
+  ["评剧","戏曲","念白贴近口语，擅演市井生活"],
+  ["河北梆子","戏曲","唱腔高亢悲壮，梆子伴奏节奏鲜明"],
+  ["湘剧","戏曲","融合高腔、低牌子与弹腔，剧目丰富"],
+  ["木偶戏","戏曲","以提线、杖头、布袋等方式操纵木偶表演"],
+  ["相声","戏曲","说学逗唱兼具，以包袱与对话见长"],
+  ["苏州评弹","戏曲","评话与弹词合称，琵琶三弦伴奏说唱"],
+  // 建筑 12
+  ["斗拱","建筑","斗拱层叠出挑，承托屋檐并传递荷载"],
+  ["故宫古建筑营造","建筑","中轴对称、木构框架，斗拱与彩画相配"],
+  ["福建土楼","建筑","夯土围合聚族而居，兼具防御与通风"],
+  ["徽派民居","建筑","粉墙黛瓦马头墙，以天井采光排水"],
+  ["苏州园林","建筑","叠山理水、移步换景，讲究虽由人作、宛自天开"],
+  ["侗族鼓楼","建筑","全木榫卯层层收分，为村寨议事集会之所"],
+  ["吊脚楼","建筑","依山就势架空立柱，适应坡地与潮湿气候"],
+  ["蒙古包","建筑","毡帐穹顶、木架可拆装，便于游牧迁徙"],
+  ["四合院","建筑","院落围合、长幼有序，体现传统居住礼制"],
+  ["石库门","建筑","中西合璧的里弄住宅，石框大门与天井并存"],
+  ["碉楼","建筑","夯土或砖石砌筑，兼具居住与瞭望防御"],
+  ["廊桥","建筑","桥屋一体，既通行又遮风避雨"],
+  // 礼乐 13
+  ["编钟","礼乐","青铜甬钟成套悬挂，一钟双音可旋宫转调"],
+  ["古琴","礼乐","七弦十三徽，音色清微淡远，讲究弦外之音"],
+  ["琵琶","礼乐","四弦梨形，轮指与扫拂表现力丰富"],
+  ["二胡","礼乐","两弦弓拉，音色近人声，最擅抒情"],
+  ["唢呐","礼乐","双簧铜管，音色嘹亮，多用于婚丧仪仗"],
+  ["古筝","礼乐","多弦柱码，义甲拨弦，余韵悠长"],
+  ["锣鼓","礼乐","鼓点与锣钹的节奏支撑戏曲与节庆"],
+  ["昆曲曲牌","礼乐","依曲牌填词，宫调与板式有严谨规范"],
+  ["蒙古族长调","礼乐","音域宽广、拖腔悠长，歌咏草原与牧歌"],
+  ["侗族大歌","礼乐","多声部无伴奏合唱，和声模拟自然声响"],
+  ["花儿","礼乐","西北民歌，即兴对唱，曲调高亢舒展"],
+  ["秧歌","礼乐","鼓点相伴、队形变换，是节庆群众舞蹈"],
+  ["龙舞","礼乐","多节龙身随节奏翻腾，祈愿风调雨顺"],
+  // 民俗 13
+  ["春节年俗","民俗","贴春联、守岁、拜年，辞旧迎新"],
+  ["元宵灯会","民俗","张灯结彩、猜灯谜，月圆人团圆"],
+  ["清明踏青","民俗","扫墓祭祖与踏青插柳并行"],
+  ["端午龙舟","民俗","竞渡纪念屈原，兼有祈福驱疫之意"],
+  ["七夕乞巧","民俗","穿针乞巧，祈愿心灵手巧"],
+  ["中秋赏月","民俗","祭月、分月饼，寄托团圆之和"],
+  ["重阳登高","民俗","登高插茱萸、敬老祈寿"],
+  ["庙会","民俗","集市、社火与戏曲汇演融于一体"],
+  ["社火","民俗","高跷、旱船、脸谱巡游，迎春祈年"],
+  ["传统婚俗","民俗","纳采、迎亲、合卺，礼数连贯"],
+  ["面点技艺","民俗","擀、包、蒸、烙，面食花样各地不同"],
+  ["茶饮礼俗","民俗","客来敬茶，以茶待人表达礼数"],
+  ["二十四节气","民俗","顺时而作，是农事与生活节律的依据"],
+  // 书画 13
+  ["楷书","书画","横平竖直、结构端庄，法度严谨"],
+  ["行书","书画","笔势连带、行而不草，兼顾可读与流畅"],
+  ["篆刻","书画","以刀代笔刻石成印，朱白相映"],
+  ["山水画","书画","以皴法表现山石肌理，讲究意境与留白"],
+  ["花鸟画","书画","工笔与写意并行，借物抒情"],
+  ["人物画","书画","以线描立骨，追求形神兼备"],
+  ["杨柳青年画","书画","半印半绘，线条工整、设色明丽"],
+  ["桃花坞年画","书画","木版套色，构图饱满、题材吉祥"],
+  ["壁画","书画","以矿物颜料绘于壁面，记录礼仪与生活"],
+  ["唐卡","书画","布面彩绘、矿物颜料，题材多为宗教与历史"],
+  ["套色木刻","书画","分版刻制、逐色套印，兼具刀味与木味"],
+  ["扇面书画","书画","于折扇团扇上书画，尺幅小而意趣足"],
+  ["碑帖传拓","书画","覆纸捶拓碑刻，以墨色留存书迹与纹样"]
+];
+/* 按类别与序号确定每张卡的原句与稀有度：SSR 4 / SR 12 / R 32 / N 60 */
+const QUOTE_IDX = {};
+CATS.forEach((c,ci) => QUOTE_IDX[c.name] = c.q);
+const CARDS = RAW.map((r,i) => {
+  const cat = CATS.find(c => c.name === r[1]);
+  const qs = QUOTE_IDX[r[1]];
+  return { id:"c"+i, no:i+1, name:r[0], cat:r[1], fact:r[2],
+           motif:cat.motif, quote:qs[i % qs.length], rarity:"N" };
+});
+(function assignRarity(){
+  const order = CARDS.map((c,i) => ({i, k:((i+1)*2654435761) >>> 0})).sort((a,b)=>a.k-b.k);
+  const ranks = ["SSR","SR","R","N"], counts = [4,12,32,60]; let p = 0;
+  ranks.forEach((r,ri) => { for(let j=0;j<counts[ri];j++) CARDS[order[p++].i].rarity = r; });
+})();
+</script>
+<script>
+const STORE_KEY = "whj_feiyi_gacha_v3";
+let state = loadState(), view = "gacha", packId = "all", zFilter = "all", zDetail = null;
+let lastResults = [], selectedIdx = 0;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const cardById = id => CARDS.find(c => c.id === id);
+const RARITY = ["N","R","SR","SSR"], WEIGHTS = [35,30,23,12];
+const RARITY_CN = { N:"常见", R:"珍品", SR:"典藏", SSR:"传世" };
+function loadState(){
+  const f = { draws:0, owned:{}, history:[] };
+  try{ const s = JSON.parse(localStorage.getItem(STORE_KEY)||"null"); if(s && s.owned) return Object.assign(f,s); }catch(e){}
+  return f;
+}
+function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function rollRarity(){
+  const r = Math.random()*100;
+  if(r < 12) return "SSR";
+  if(r < 35) return "SR";
+  if(r < 65) return "R";
+  return "N";
+}
+/* 80 套独立线稿，按卡片编号＋配色组合，保证 108 张卡两两不同 */
+const PALETTES = [
+  ["#a63024","#b8893c","#f5e7d8"],
+  ["#2f6b5f","#b8893c","#e6f0ea"],
+  ["#8c5a2b","#26201a","#f2e6d5"],
+  ["#3f5a7a","#a63024","#e6ebf1"]
+];
+const SHAPES = [
+  /* 器物 0-11 */
+  `<path d="M50 16h20l-3 7c9 6 15 15 17 26 2 12-2 22-6 30-3 6-4 12-4 19H46c0-7-1-13-4-19-4-8-8-18-6-30 2-11 8-20 17-26z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M46 16h28M48 98h24" stroke="var(--s1)" stroke-width="3"/><path d="M38 52c8-6 15 3 22 0s14-6 22 0" fill="none" stroke="var(--s2)" stroke-width="1.8"/>`,
+  `<path d="M36 46h48c0 22-8 38-24 38S36 68 36 46z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M46 46c0-8 6-12 14-12s14 4 14 12M84 54c10 0 14 6 14 12s-6 10-14 8M36 54c-10 0-14 6-14 10s6 8 14 6" fill="none" stroke="var(--s1)" stroke-width="2.4"/><path d="M60 38v-6" stroke="var(--s2)" stroke-width="3"/>`,
+  `<path d="M24 50c0 24 14 38 36 38s36-14 36-38z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><ellipse cx="60" cy="50" rx="36" ry="7" fill="#fff" stroke="var(--s1)" stroke-width="2"/><path d="M48 88h24M54 94h12" stroke="var(--s2)" stroke-width="2.4"/>`,
+  `<path d="M30 40h60l-4 38H34z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M32 40c0-10 8-16 14-16M88 40c0-10-8-16-14-16M46 24v-8M74 24v-8" fill="none" stroke="var(--s1)" stroke-width="2.4"/><path d="M38 78v14M82 78v14M48 56h24" stroke="var(--s2)" stroke-width="2.4"/>`,
+  `<circle cx="60" cy="60" r="36" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.6"/><circle cx="60" cy="60" r="13" fill="#fff" stroke="var(--s1)" stroke-width="2.2"/><circle cx="60" cy="60" r="26" fill="none" stroke="var(--s2)" stroke-width="1.4" stroke-dasharray="3 3"/>`,
+  `<rect x="26" y="42" width="68" height="36" rx="8" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M26 56h68" stroke="var(--s1)" stroke-width="2"/><circle cx="60" cy="56" r="8" fill="#fff" stroke="var(--s2)" stroke-width="2"/><path d="M36 34h48" stroke="var(--s2)" stroke-width="2"/>`,
+  `<path d="M28 74c0-24 14-40 32-40s32 16 32 40z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M30 74h60M60 34v-12M42 40l-8-12M78 40l8-12" stroke="var(--s2)" stroke-width="2.2"/><circle cx="60" cy="58" r="7" fill="var(--s2)"/>`,
+  `<circle cx="60" cy="60" r="38" fill="#fff" stroke="var(--s1)" stroke-width="2.4"/><circle cx="60" cy="60" r="28" fill="var(--s3)" stroke="var(--s2)" stroke-width="1.8"/><path d="M60 40l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="var(--s2)" fill-opacity=".3" stroke="var(--s2)" stroke-width="1.4"/>`,
+  `<path d="M52 16h16v22c10 6 16 16 16 30 0 16-10 26-24 26s-24-10-24-26c0-14 6-24 16-30z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M46 54h28M48 94h24" stroke="var(--s2)" stroke-width="2"/>`,
+  `<path d="M34 48h52l-6 34H40z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M44 48c-4-10 2-16 6-20M76 48c4-10-2-16-6-20" fill="none" stroke="var(--s2)" stroke-width="2"/><path d="M40 82v10M80 82v10M50 60h20" stroke="var(--s1)" stroke-width="2.2"/>`,
+  `<path d="M38 44h44l-6 34H44z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M60 78v12M46 92h28" stroke="var(--s1)" stroke-width="2.6"/><path d="M40 50h40" stroke="var(--s2)" stroke-width="1.8"/>`,
+  `<path d="M44 28h32v10c10 6 14 16 14 30 0 16-8 26-30 26s-30-10-30-26c0-14 4-24 14-30z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M40 28h40M40 62h40" stroke="var(--s2)" stroke-width="2"/>`,
+  /* 纹样 12-19 */
+  `<rect x="16" y="16" width="88" height="88" fill="#fff" stroke="var(--s1)" stroke-width="2.2"/><rect x="24" y="24" width="72" height="72" fill="none" stroke="var(--s2)" stroke-width="1.4"/><polygon points="60,26 94,60 60,94 26,60" fill="var(--s3)" stroke="var(--s1)" stroke-width="1.8"/><circle cx="60" cy="60" r="11" fill="var(--s2)" fill-opacity=".3" stroke="var(--s2)" stroke-width="1.8"/><circle cx="60" cy="60" r="4" fill="var(--s1)"/>`,
+  `<circle cx="60" cy="60" r="42" fill="#fff" stroke="var(--s1)" stroke-width="2.2"/><polygon points="60,22 87,33 98,60 87,87 60,98 33,87 22,60 33,33" fill="none" stroke="var(--s2)" stroke-width="1.6"/><path d="M60 30l10 20 20 10-20 10-10 20-10-20-20-10 20-10z" fill="var(--s3)" stroke="var(--s1)" stroke-width="1.8"/><circle cx="60" cy="60" r="5" fill="var(--s2)"/>`,
+  `<path d="M20 70c10-18 26-24 40-14s24 12 40-6M24 84c14-12 28-12 40-2s24 8 34-6" fill="none" stroke="var(--s1)" stroke-width="2.8" stroke-linecap="round"/><circle cx="60" cy="44" r="10" fill="var(--s3)" stroke="var(--s2)" stroke-width="2"/>`,
+  `<path d="M60 18l38 42-38 42-38-42z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M60 34l24 26-24 26-24-26z" fill="none" stroke="var(--s2)" stroke-width="1.8"/><circle cx="60" cy="60" r="6" fill="var(--s2)"/>`,
+  `<circle cx="60" cy="60" r="36" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M60 28c4 12 12 20 24 24-12 4-20 12-24 24-4-12-12-20-24-24 12-4 20-12 24-24z" fill="var(--s2)" fill-opacity=".25" stroke="var(--s2)" stroke-width="1.8"/><circle cx="60" cy="60" r="6" fill="var(--s2)"/>`,
+  `<path d="M34 84c0-26 12-46 26-46s26 20 26 46z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M46 40c4-14 14-20 24-18M60 38c10 8 14 22 14 38" fill="none" stroke="var(--s2)" stroke-width="2"/><circle cx="72" cy="30" r="5" fill="var(--s2)"/>`,
+  `<path d="M24 24h72v72H24z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M24 50l30-10 20 24 22-8M54 40l-8 32 24 24M74 64l-20 32" fill="none" stroke="var(--s2)" stroke-width="1.6"/>`,
+  `<rect x="18" y="18" width="84" height="84" rx="4" fill="#fff" stroke="var(--s1)" stroke-width="2.4"/><rect x="26" y="26" width="68" height="68" fill="none" stroke="var(--s2)" stroke-width="1.2" stroke-dasharray="3 3"/><path d="M60 30c5 8 10 10 18 10-5 6-5 10 0 16-8 0-12 3-18 9-6-6-10-9-18-9 5-6 5-10 0-16 8 0 13-2 18-10z" fill="var(--s3)" stroke="var(--s1)" stroke-width="1.7"/><path d="M32 74h56M40 82h40M48 90h24" stroke="var(--s2)" stroke-width="2" stroke-linecap="round"/>`,
+  /* 技艺 20-27 */
+  `<circle cx="60" cy="60" r="42" fill="#fff" stroke="var(--s1)" stroke-width="2.2"/><path d="M48 36c0-6 6-10 12-10s12 4 12 10l5 8-7 4-2 10 13 10-5 6-13-6-2 22h-8l-2-22-13 6-5-6 13-10-2-10-7-4z" fill="var(--s3)" stroke="var(--s1)" stroke-width="1.4"/><circle cx="63" cy="45" r="3" fill="#fff"/><path d="M46 32h28M52 26h16" stroke="var(--s2)" stroke-width="2.4"/><path d="M28 96c6-4 10-4 16 0s10 4 16 0 10-4 16 0 10 4 16 0" fill="none" stroke="var(--s2)" stroke-width="1.8"/>`,
+  `<path d="M14 44c16-4 30-14 46-22 16 8 30 18 46 22" fill="none" stroke="var(--s1)" stroke-width="3" stroke-linecap="round"/><path d="M22 48h76M28 56h64" stroke="var(--s2)" stroke-width="2.4"/><path d="M34 56v8h12v-8M54 56v8h12v-8M74 56v8h12v-8" fill="none" stroke="var(--s1)" stroke-width="2"/><path d="M30 64h60" stroke="var(--s2)" stroke-width="2.4"/><rect x="38" y="64" width="8" height="34" fill="var(--s3)" stroke="var(--s1)" stroke-width="1.8"/><rect x="74" y="64" width="8" height="34" fill="var(--s3)" stroke="var(--s1)" stroke-width="1.8"/><path d="M26 98h68" stroke="var(--s2)" stroke-width="2.6"/>`,
+  `<path d="M30 30h60l-6 62H36z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M32 46h56M34 62h52M36 78h48M48 30l-2 62M72 30l2 62" fill="none" stroke="var(--s2)" stroke-width="1.6"/>`,
+  `<path d="M60 10c6 16 20 22 36 22-12 12-12 26 0 38-16 0-30 6-36 22-6-16-20-22-36-22 12-12 12-26 0-38 16 0 30-6 36-22z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><circle cx="60" cy="54" r="15" fill="#fff" stroke="var(--s2)" stroke-width="2"/><path d="M60 32v44M38 54h44" stroke="var(--s2)" stroke-width="1.8"/><circle cx="60" cy="54" r="4" fill="var(--s1)"/>`,
+  `<path d="M30 90C40 50 66 28 90 26" fill="none" stroke="var(--s1)" stroke-width="2.6"/><path d="M74 30l16-4-4 16" fill="none" stroke="var(--s1)" stroke-width="2.6"/><path d="M40 76l10 6M52 60l10 6M64 46l10 6" stroke="var(--s2)" stroke-width="2"/>`,
+  `<path d="M34 48h44v22c0 14-10 22-22 22s-22-8-22-22z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M78 54c10 0 10 14 0 14" fill="none" stroke="var(--s1)" stroke-width="2.4"/><path d="M46 38c-2-8 4-12 4-18M60 38c-2-8 4-12 4-18" fill="none" stroke="var(--s2)" stroke-width="2"/>`,
+  `<rect x="26" y="32" width="30" height="56" rx="3" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><rect x="64" y="32" width="30" height="56" rx="3" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><text x="41" y="68" text-anchor="middle" font-size="20" font-family="Songti SC,serif" fill="var(--s2)">文</text><text x="79" y="68" text-anchor="middle" font-size="20" font-family="Songti SC,serif" fill="var(--s2)">章</text>`,
+  `<path d="M60 18l34 32-34 32-34-32z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M60 18v64M26 50h68" stroke="var(--s2)" stroke-width="1.6"/><path d="M60 82c-8 10 8 16 0 26" fill="none" stroke="var(--s1)" stroke-width="2"/>`,
+  /* 戏曲 28-33 */
+  `<path d="M32 42c0-14 12-22 28-22s28 8 28 22c0 24-12 46-28 54-16-8-28-30-28-54z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M40 50c8-6 14 0 20-4 6 4 12-2 20 4M46 66c6 4 10 4 14 0 4 4 8 4 14 0" fill="none" stroke="var(--s2)" stroke-width="2.2"/><circle cx="48" cy="56" r="3" fill="var(--s1)"/><circle cx="72" cy="56" r="3" fill="var(--s1)"/>`,
+  `<path d="M36 26c18 0 30 10 30 24 0 16-12 22-24 34-8 8-10 16-6 24" fill="none" stroke="var(--s1)" stroke-width="3"/><path d="M62 50c18-8 30-4 36 8-14 4-20 14-24 26" fill="var(--s3)" stroke="var(--s2)" stroke-width="2"/>`,
+  `<path d="M24 78L60 22l36 56z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M60 22v56M42 48l18 30M78 48L60 78" stroke="var(--s2)" stroke-width="1.4"/><circle cx="60" cy="78" r="4" fill="var(--s1)"/>`,
+  `<rect x="34" y="38" width="52" height="44" rx="5" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M44 52h32M44 64h32" stroke="var(--s2)" stroke-width="2"/><path d="M78 30l14-10" stroke="var(--s1)" stroke-width="3"/>`,
+  `<path d="M34 40c0-12 12-20 26-20s26 8 26 20v28c0 16-12 28-26 28S34 84 34 68z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M34 52h52M46 72h28" stroke="var(--s2)" stroke-width="2"/><circle cx="48" cy="60" r="3" fill="var(--s1)"/><circle cx="72" cy="60" r="3" fill="var(--s1)"/>`,
+  `<circle cx="60" cy="32" r="12" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M60 44v34M38 58h44M48 78l-8 20M72 78l8 20" stroke="var(--s1)" stroke-width="2.4"/><path d="M40 22l20 10 20-10" fill="none" stroke="var(--s2)" stroke-width="1.8"/>`,
+  /* 建筑 34-43 */
+  `<path d="M20 52l40-24 40 24" fill="none" stroke="var(--s1)" stroke-width="3"/><path d="M28 56h64M34 66h52" stroke="var(--s2)" stroke-width="2.4"/><rect x="40" y="66" width="40" height="30" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M52 96V78h16v18" fill="#fff" stroke="var(--s1)" stroke-width="1.8"/>`,
+  `<path d="M22 46l38-22 38 22" fill="none" stroke="var(--s1)" stroke-width="3"/><path d="M28 48v44M92 48v44M28 64h64" stroke="var(--s1)" stroke-width="2.2"/><path d="M40 64v28M60 64v28M80 64v28" stroke="var(--s2)" stroke-width="1.8"/>`,
+  `<ellipse cx="60" cy="42" rx="38" ry="14" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M22 42v40c0 8 17 14 38 14s38-6 38-14V42" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M40 58v26M60 60v30M80 58v26" stroke="var(--s2)" stroke-width="1.8"/>`,
+  `<path d="M24 92V50l14-14V26h16v16h12V26h16v14l14 14v42z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><rect x="48" y="62" width="24" height="30" fill="#fff" stroke="var(--s2)" stroke-width="1.8"/>`,
+  `<rect x="20" y="24" width="80" height="72" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><circle cx="60" cy="64" r="24" fill="#fff" stroke="var(--s1)" stroke-width="2.4"/><path d="M44 76c8-10 24-14 34-6" fill="none" stroke="var(--s2)" stroke-width="2"/>`,
+  `<path d="M22 46l38-22 38 22" fill="none" stroke="var(--s1)" stroke-width="3"/><rect x="32" y="46" width="56" height="22" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M36 68v26M84 68v26M28 94h64" stroke="var(--s1)" stroke-width="2.4"/><path d="M46 56h28" stroke="var(--s2)" stroke-width="2"/>`,
+  `<path d="M22 44l38-20 38 20" fill="none" stroke="var(--s1)" stroke-width="3"/><rect x="28" y="44" width="64" height="26" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M34 70v26M52 70v26M70 70v26M86 70v26M28 82h64" stroke="var(--s2)" stroke-width="2"/>`,
+  `<path d="M24 78c0-24 16-40 36-40s36 16 36 40z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M20 78h80M52 78V58h16v20" fill="none" stroke="var(--s1)" stroke-width="2.2"/><path d="M60 38v40" stroke="var(--s2)" stroke-width="1.6"/>`,
+  `<rect x="22" y="34" width="76" height="56" fill="none" stroke="var(--s1)" stroke-width="2.2"/><path d="M22 50l38-18 38 18M40 62h40v28H40z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2"/><path d="M60 90V70" stroke="var(--s2)" stroke-width="2"/>`,
+  `<path d="M16 66c22-4 66-4 88 0" fill="none" stroke="var(--s1)" stroke-width="3"/><path d="M24 66V48h72v18M20 48l40-18 40 18" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M34 66v24M60 66v24M86 66v24" stroke="var(--s2)" stroke-width="2.2"/>`,
+  /* 礼乐 44-53 */
+  `<path d="M16 22h88" stroke="var(--s2)" stroke-width="3"/><path d="M28 22v10M46 22v7M64 22v7M82 22v10" stroke="var(--s2)" stroke-width="2"/><path d="M18 32h22l-3 48H21zM40 29h20l-2 51H42zM64 29h20l-2 51H66zM82 32h22l-3 48H85z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2"/><circle cx="29" cy="88" r="3" fill="var(--s2)"/><circle cx="50" cy="88" r="3" fill="var(--s2)"/><circle cx="74" cy="88" r="3" fill="var(--s2)"/><circle cx="93" cy="88" r="3" fill="var(--s2)"/>`,
+  `<path d="M22 58c18-10 58-14 76-8 6 2 6 12-2 14-22 6-58 6-74-2z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M30 58h62M34 64h54" stroke="var(--s2)" stroke-width="1.2"/>`,
+  `<path d="M60 20c-14 0-22 16-22 34 0 16 8 30 22 34 14-4 22-18 22-34 0-18-8-34-22-34z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M60 16v-8M48 56h24M52 76h16" stroke="var(--s2)" stroke-width="1.8"/><path d="M60 88v14" stroke="var(--s1)" stroke-width="3"/>`,
+  `<rect x="50" y="34" width="20" height="40" rx="3" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M60 20v76M34 62l52-16" stroke="var(--s1)" stroke-width="2.4"/><circle cx="60" cy="94" r="5" fill="var(--s2)"/>`,
+  `<path d="M52 24h16v34l10 32H42l10-32z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M60 24V14M40 90h40" stroke="var(--s1)" stroke-width="2.4"/><path d="M52 40h16M50 56h20" stroke="var(--s2)" stroke-width="1.8"/>`,
+  `<path d="M24 44l72-12v36L24 80z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M30 48l64-10M30 56l64-10M30 64l64-10M30 72l64-10" stroke="var(--s2)" stroke-width="1.4"/>`,
+  `<circle cx="48" cy="60" r="24" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><circle cx="48" cy="60" r="9" fill="var(--s2)" fill-opacity=".4" stroke="var(--s2)" stroke-width="1.8"/><path d="M78 44l16-10M80 62h20M78 80l16 10" stroke="var(--s1)" stroke-width="2.4"/>`,
+  `<path d="M26 76c14-34 26-34 34-12s20 22 34-18" fill="none" stroke="var(--s1)" stroke-width="3"/><circle cx="30" cy="42" r="6" fill="var(--s2)"/><circle cx="92" cy="36" r="6" fill="var(--s2)"/>`,
+  `<circle cx="36" cy="46" r="9" fill="var(--s3)" stroke="var(--s1)" stroke-width="2"/><circle cx="60" cy="38" r="9" fill="var(--s3)" stroke="var(--s1)" stroke-width="2"/><circle cx="84" cy="46" r="9" fill="var(--s3)" stroke="var(--s1)" stroke-width="2"/><path d="M24 86c8-10 20-10 28 0s20 10 28 0 14-8 18-2" fill="none" stroke="var(--s2)" stroke-width="2.2"/>`,
+  `<circle cx="60" cy="30" r="9" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M60 39v30M34 52l26 10 26-10M48 94l12-24 12 24" fill="none" stroke="var(--s1)" stroke-width="2.6"/><path d="M28 70c8 8 16 8 24 0M68 70c8 8 16 8 24 0" fill="none" stroke="var(--s2)" stroke-width="2"/>`,
+  `<path d="M20 72c10-20 24-20 32-4s22 18 32 0 16-16 20-10" fill="none" stroke="var(--s1)" stroke-width="4" stroke-linecap="round"/><path d="M20 72v16M42 68v20M68 68v20M94 58v24" stroke="var(--s2)" stroke-width="2.2"/><circle cx="24" cy="58" r="6" fill="var(--s2)"/>`,
+  /* 民俗 54-66 */
+  `<rect x="24" y="20" width="24" height="80" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><rect x="72" y="20" width="24" height="80" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M36 34v52M84 34v52" stroke="var(--s2)" stroke-width="2" stroke-dasharray="6 5"/><path d="M48 24h24v10H48z" fill="var(--s2)"/>`,
+  `<ellipse cx="60" cy="60" rx="26" ry="32" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M46 28h28M46 92h28M60 20v8M60 92v14" stroke="var(--s1)" stroke-width="2.4"/><path d="M48 46c8 4 16 4 24 0M48 74c8-4 16-4 24 0" fill="none" stroke="var(--s2)" stroke-width="1.8"/>`,
+  `<path d="M32 24c16 12 40 14 56 0" fill="none" stroke="var(--s1)" stroke-width="3"/><path d="M42 30c-6 20-4 40 2 58M60 32c-4 22-2 42 2 62M78 30c6 20 4 40-2 58" fill="none" stroke="var(--s2)" stroke-width="2.2"/>`,
+  `<path d="M18 66c24 16 60 16 84 0l-10 16H28z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M60 66V30l22 12-22 10" fill="var(--s2)" fill-opacity=".3" stroke="var(--s2)" stroke-width="2"/><path d="M24 86c12 6 60 6 72 0" fill="none" stroke="var(--s1)" stroke-width="2"/>`,
+  `<path d="M30 44c14-16 34-16 46 0 8 10 6 24-6 30-10 4-22 0-28-10-4-8-2-16 6-20" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M72 50l18-8-6 18" fill="var(--s2)" fill-opacity=".3" stroke="var(--s2)" stroke-width="2"/><circle cx="42" cy="42" r="2.5" fill="var(--s1)"/>`,
+  `<circle cx="60" cy="60" r="36" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><circle cx="60" cy="60" r="27" fill="none" stroke="var(--s2)" stroke-width="1.8" stroke-dasharray="5 3"/><text x="60" y="68" text-anchor="middle" font-size="20" font-family="Songti SC,serif" fill="var(--s2)">圆</text>`,
+  `<path d="M18 92L46 48l18 24 14-20 24 40z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M36 92l18-24M60 92l14-20" stroke="var(--s2)" stroke-width="1.8"/><circle cx="46" cy="34" r="6" fill="var(--s2)"/>`,
+  `<path d="M22 48l38-22 38 22" fill="none" stroke="var(--s1)" stroke-width="3"/><path d="M28 48v44M92 48v44M28 64h64" stroke="var(--s1)" stroke-width="2.2"/><path d="M40 64v28M60 64v28M80 64v28" stroke="var(--s2)" stroke-width="1.8"/>`,
+  `<circle cx="60" cy="34" r="11" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M60 45v34M40 58l40 0M46 79l-6 23M74 79l6 23" stroke="var(--s1)" stroke-width="2.4"/><path d="M42 34h36" stroke="var(--s2)" stroke-width="2"/>`,
+  `<path d="M36 46h48l-6 28H42z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M84 54c10 0 10 14 0 14M42 82h36M52 92h16" stroke="var(--s1)" stroke-width="2.2"/><path d="M50 38c-2-8 4-10 4-16" fill="none" stroke="var(--s2)" stroke-width="2"/>`,
+  `<circle cx="60" cy="60" r="34" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M60 60l20-22M60 26v8M94 60h-8M60 94v-8M26 60h8" stroke="var(--s2)" stroke-width="2.2"/><circle cx="60" cy="60" r="4" fill="var(--s1)"/>`,
+  `<path d="M30 72c0-16 14-28 30-28s30 12 30 28z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M24 72h72M36 84h48" stroke="var(--s1)" stroke-width="2.4"/><path d="M46 56c6 4 22 4 28 0" fill="none" stroke="var(--s2)" stroke-width="1.8"/>`,
+  `<path d="M60 16l14 14-14 14-14-14z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2"/><path d="M46 30l-14 14 14 14 14-14zM74 30l14 14-14 14-14-14z" fill="#fff" stroke="var(--s1)" stroke-width="2"/><path d="M60 58l-14 14 14 14 14-14z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2"/><circle cx="60" cy="44" r="8" fill="#fff" stroke="var(--s2)" stroke-width="2"/><path d="M52 88v16M60 88v20M68 88v16" stroke="var(--s2)" stroke-width="2" stroke-linecap="round"/>`,
+  /* 书画 67-79 */
+  `<rect x="30" y="22" width="60" height="76" rx="3" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><text x="60" y="72" text-anchor="middle" font-size="34" font-family="Songti SC,serif" fill="var(--s2)">正</text>`,
+  `<path d="M24 34h72v52H24z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M36 50c14-8 30 4 46-4M40 66c16-6 28 6 42-2" fill="none" stroke="var(--s1)" stroke-width="3" stroke-linecap="round"/><rect x="82" y="72" width="12" height="12" fill="var(--s2)"/>`,
+  `<rect x="30" y="30" width="60" height="60" rx="4" fill="var(--s3)" stroke="var(--s1)" stroke-width="3"/><text x="60" y="72" text-anchor="middle" font-size="30" font-family="Songti SC,serif" fill="var(--s1)">印</text><path d="M38 38h44v44H38z" fill="none" stroke="var(--s2)" stroke-width="1.4"/>`,
+  `<path d="M18 86l26-44 18 28 14-20 26 36z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M18 94c20-6 40-6 60 0s20 4 24 0" fill="none" stroke="var(--s2)" stroke-width="2"/><circle cx="84" cy="32" r="8" fill="var(--s2)" fill-opacity=".3" stroke="var(--s2)" stroke-width="1.6"/>`,
+  `<path d="M32 88c0-24 12-40 28-40s28 16 28 40" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M60 48V24M60 36c-12-8-20-6-24 2s6 12 24 6M60 32c12-8 20-6 24 2s-6 12-24 6" fill="var(--s2)" fill-opacity=".3" stroke="var(--s2)" stroke-width="1.8"/>`,
+  `<circle cx="60" cy="34" r="12" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M36 90c0-20 10-34 24-34s24 14 24 34z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M44 62l16 16 16-16" fill="none" stroke="var(--s2)" stroke-width="1.8"/>`,
+  `<path d="M32 36h56v58H32z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><circle cx="60" cy="54" r="10" fill="#fff" stroke="var(--s1)" stroke-width="2"/><path d="M42 94c0-14 8-22 18-22s18 8 18 22" fill="var(--s2)" fill-opacity=".25" stroke="var(--s2)" stroke-width="2"/>`,
+  `<rect x="28" y="18" width="64" height="84" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><rect x="34" y="24" width="52" height="72" fill="none" stroke="var(--s2)" stroke-width="1.4"/><circle cx="60" cy="56" r="14" fill="var(--s2)" fill-opacity=".2" stroke="var(--s2)" stroke-width="1.8"/><path d="M44 84h32" stroke="var(--s1)" stroke-width="2"/>`,
+  `<rect x="24" y="24" width="72" height="72" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M34 86L60 40l26 46M44 86l16-26 16 26" fill="none" stroke="var(--s1)" stroke-width="2"/><path d="M30 34h24M66 34h24" stroke="var(--s2)" stroke-width="2"/>`,
+  `<path d="M18 70C30 36 90 36 102 70c-28 14-56 14-84 0z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M34 64c10-12 42-12 52 0M44 70c8-8 24-8 32 0" fill="none" stroke="var(--s2)" stroke-width="1.6"/>`,
+  `<rect x="24" y="22" width="72" height="76" rx="3" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M36 38h48M36 52h48M36 66h48M36 80h48" stroke="var(--s2)" stroke-width="1.6" stroke-dasharray="8 4"/>`,
+  `<circle cx="60" cy="52" r="30" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M60 82v18M52 100h16" stroke="var(--s1)" stroke-width="3"/><path d="M46 58c8-10 20-10 28 0" fill="none" stroke="var(--s2)" stroke-width="2"/>`,
+  /* 补充专名线稿 80-88 */
+  `<ellipse cx="60" cy="62" rx="36" ry="14" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M24 62c0 16 16 26 36 26s36-10 36-26" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M44 88h32" stroke="var(--s2)" stroke-width="2.4"/>`,
+  `<rect x="24" y="28" width="72" height="56" rx="3" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M30 36h60M30 44h60M30 52h60M30 60h60M30 68h60M30 76h60" stroke="var(--s2)" stroke-width="1.2"/>`,
+  `<path d="M18 74c0-10 18-16 42-16s42 6 42 16c0 8-18 12-42 12s-42-4-42-12z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M40 70c0-20 8-34 20-34s20 14 20 34" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M42 62h36" stroke="var(--s2)" stroke-width="2"/>`,
+  `<rect x="22" y="22" width="76" height="76" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><text x="60" y="74" text-anchor="middle" font-size="40" font-family="Songti SC,serif" fill="var(--s1)">囍</text>`,
+  `<rect x="18" y="24" width="84" height="72" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M30 78c8-24 22-36 34-24s18 10 26-10" fill="none" stroke="var(--s2)" stroke-width="2.4"/><circle cx="80" cy="40" r="7" fill="var(--s2)" fill-opacity=".3" stroke="var(--s2)" stroke-width="1.6"/>`,
+  `<path d="M38 22h44l-4 76H42z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M44 40h32M44 58h32M44 76h32" stroke="var(--s2)" stroke-width="1.8"/><path d="M34 98h52" stroke="var(--s1)" stroke-width="2.4"/>`,
+  `<rect x="24" y="20" width="72" height="80" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><circle cx="60" cy="50" r="14" fill="#fff" stroke="var(--s1)" stroke-width="2"/><path d="M38 88c4-14 12-20 22-20s18 6 22 20" fill="var(--s2)" fill-opacity=".25" stroke="var(--s2)" stroke-width="2"/>`,
+  `<path d="M28 60c12-18 36-20 52 0-16 20-40 18-52 0z" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.2"/><path d="M80 60l16-12v24z" fill="var(--s2)" fill-opacity=".3" stroke="var(--s2)" stroke-width="2"/><circle cx="42" cy="56" r="2.5" fill="var(--s1)"/>`,
+  `<circle cx="60" cy="58" r="26" fill="var(--s3)" stroke="var(--s1)" stroke-width="2.4"/><path d="M42 40l-4-12 14 6M78 40l4-12-14 6" stroke="var(--s1)" stroke-width="2.4"/><path d="M46 58h8M66 58h8M52 72h16" stroke="var(--s2)" stroke-width="2.2"/>`
+];
+/* 每张卡按名称匹配对应线稿，而非按编号轮转 */
+const ICON_MAP = {
+  "青花瓷":0,"龙泉青瓷":80,"景德镇手工制瓷":11,"宜兴紫砂壶":1,"德化白瓷":8,"钧瓷":9,"汝瓷":2,"定瓷":7,
+  "漆器髹饰":5,"螺钿漆器":7,"景泰蓝":0,"花丝镶嵌":6,"玉器琢磨":4,"青铜铸造":3,"琉璃烧制":10,
+  "敦煌藻井":12,"苗绣":13,"云锦":14,"蜀锦":15,"宋锦":16,"缂丝":17,"壮锦":15,"黎锦":13,"西兰卡普":16,
+  "蓝印花布":18,"蜡染":18,"夹缬":19,"团花剪纸纹":23,"木版年画纹":74,
+  "剪纸":23,"皮影戏":20,"榫卯":21,"宣纸制作":81,"竹编":22,"柳编":22,"草编":82,"苏绣":24,"湘绣":88,
+  "粤绣":16,"蜀绣":87,"手工制茶":25,"手工造纸":81,"活字印刷":26,"风筝制作":27,
+  "京剧":28,"昆曲":29,"越剧":30,"豫剧":31,"黄梅戏":29,"川剧变脸":32,"秦腔":31,"评剧":30,"河北梆子":31,
+  "湘剧":29,"木偶戏":33,"相声":30,"苏州评弹":46,
+  "斗拱":21,"故宫古建筑营造":34,"福建土楼":36,"徽派民居":37,"苏州园林":38,"侗族鼓楼":39,"吊脚楼":40,
+  "蒙古包":41,"四合院":42,"石库门":37,"碉楼":85,"廊桥":43,
+  "编钟":44,"古琴":45,"琵琶":46,"二胡":47,"唢呐":48,"古筝":49,"锣鼓":50,"昆曲曲牌":45,"蒙古族长调":51,
+  "侗族大歌":52,"花儿":51,"秧歌":53,"龙舞":54,
+  "春节年俗":55,"元宵灯会":56,"清明踏青":57,"端午龙舟":58,"七夕乞巧":59,"中秋赏月":60,"重阳登高":61,
+  "庙会":62,"社火":63,"传统婚俗":83,"面点技艺":66,"茶饮礼俗":64,"二十四节气":65,
+  "楷书":68,"行书":69,"篆刻":70,"山水画":71,"花鸟画":72,"人物画":73,"杨柳青年画":74,"桃花坞年画":86,
+  "壁画":84,"唐卡":75,"套色木刻":76,"扇面书画":77,"碑帖传拓":78
+};
+function motif(card){
+  const p = PALETTES[Math.floor((card.no - 1) / 80) % PALETTES.length];
+  const idx = ICON_MAP[card.name];
+  const shape = SHAPES[idx === undefined ? (card.no - 1) % SHAPES.length : idx];
+  return '<svg viewBox="0 0 120 120" style="--s1:'+p[0]+';--s2:'+p[1]+';--s3:'+p[2]+'" aria-hidden="true">'+shape+'</svg>'+
+    '<span class="glyph">'+esc(card.name[0])+'</span>';
+}
+function setView(v){
+  view = v;
+  $("view-gacha").hidden = (v!=="gacha"); $("view-zukan").hidden = (v!=="zukan");
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.view===v));
+  if(v==="zukan") renderZukan();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+$("top-go-zukan").addEventListener("click", () => setView("zukan"));
+$("btn-go-zukan").addEventListener("click", () => setView("zukan"));
+$("dock-zukan").addEventListener("click", () => setView("zukan"));
+function renderPacks(){
+  $("packs").innerHTML = PACKS.map(p =>
+    '<button class="pack-chip '+(p.id===packId?'on':'')+'" data-p="'+p.id+'">'+p.name+'</button>'
+  ).join("");
+  $("packs").querySelectorAll(".pack-chip").forEach(b => b.addEventListener("click", () => {
+    packId = b.dataset.p; renderPacks();
+  }));
+}
+function sparkleBurst(){
+  const box = $("sparkles"); box.innerHTML = "";
+  for(let i=0;i<16;i++){
+    const el = document.createElement("i");
+    el.style.left = (20+Math.random()*60)+"%"; el.style.top = (12+Math.random()*70)+"%";
+    el.style.animationDelay = (Math.random()*0.8)+"s"; box.appendChild(el);
+  }
+}
+function stageFx(rarity){
+  const hi = rarity === "SSR" ? " ssr" : "";
+  const f = $("stage-flash"), w = $("pack-wave");
+  f.className = "stage-flash"; w.className = "pack-wave";
+  void f.offsetWidth;
+  f.className = "stage-flash go" + hi;
+  w.className = "pack-wave go" + hi;
+}
+function confettiHTML(rarity){
+  const n = rarity === "SSR" ? 26 : rarity === "SR" ? 12 : 0;
+  if(!n) return "";
+  let s = '<div class="confetti">';
+  for(let i=0;i<n;i++){
+    const x = (10+Math.random()*80).toFixed(1), y = (10+Math.random()*48).toFixed(1);
+    const dx = Math.round((Math.random()-.5)*180), dy = Math.round(90+Math.random()*210);
+    const rot = Math.round((Math.random()-.5)*520);
+    const d = (Math.random()*.35).toFixed(2), dur = (1.15+Math.random()*.65).toFixed(2);
+    const sz = (4+Math.random()*4).toFixed(1);
+    s += '<i style="left:'+x+'%;top:'+y+'%;width:'+sz+'px;height:'+sz+'px;--dx:'+dx+'px;--dy:'+dy+'px;--rot:'+rot+'deg;animation:goldFall '+dur+'s cubic-bezier(.2,.7,.3,1) '+d+'s both"></i>';
+  }
+  return s + '</div>';
+}
+let toastTimer = null;
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg; t.hidden = false;
+  t.classList.remove("show"); void t.offsetWidth; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; t.classList.remove("show"); }, 2650);
+}
+function draw(){
+  const ci = packId === "all" ? -1 : Number(packId.slice(1));
+  let pool = ci < 0 ? CARDS : CARDS.filter(c => c.cat === CATS[ci].name);
+  let fresh = pool.filter(c => !state.owned[c.id]);
+  if(!fresh.length && ci >= 0){
+    packId = "all"; renderPacks();
+    pool = CARDS;
+    fresh = pool.filter(c => !state.owned[c.id]);
+    if(fresh.length) toast("本类已集齐，已切到「全部」继续出新卡");
+  }
+  if(!fresh.length) toast("108 种已全部集齐！可继续抽卡，或点右上角「重来」");
+  const before = Object.keys(state.owned);
+  const src = fresh.length ? fresh : pool;
+  const byRarity = src.filter(c => c.rarity === rollRarity());
+  const list = byRarity.length ? byRarity : src;
+  const c = list[Math.floor(Math.random()*list.length)];
+  state.draws++;
+  if(!state.owned[c.id]) state.owned[c.id] = { count:0, best:"N" };
+  state.owned[c.id].count++;
+  if(RARITY.indexOf(c.rarity) > RARITY.indexOf(state.owned[c.id].best)) state.owned[c.id].best = c.rarity;
+  lastResults = [{ id:c.id, isNew:!before.includes(c.id) }];
+  selectedIdx = 0;
+  state.history.unshift({ id:c.id, name:c.name, rarity:c.rarity });
+  state.history = state.history.slice(0,40);
+  saveState();
+  const btn = $("pack-btn");
+  btn.classList.remove("burst"); void btn.offsetWidth; btn.classList.add("burst");
+  sparkleBurst(); stageFx(c.rarity);
+  updateInfo();
+  openModal();
+}
+function lessonHTML(c){
+  const q = QUOTES[c.quote];
+  return '<div class="lesson"><div class="lesson-top"><h3>'+esc(c.name)+' · 文化小课堂</h3>' +
+    '<span class="tag">'+esc(c.cat)+' · No.'+String(c.no).padStart(3,"0")+' · '+c.rarity+' '+RARITY_CN[c.rarity]+'</span></div>' +
+    '<div class="lesson-row"><span class="label">非遗小知识</span>'+esc(c.fact)+'</div>' +
+    '<div class="lesson-row"><span class="label">课程链接</span>' +
+    '<div class="lesson-quote">「'+esc(q.t)+'」</div>' +
+    '<div class="lesson-src">'+esc(q.s)+'</div></div>' +
+    '<div class="lesson-tip">'+esc(q.tip)+'</div></div>';
+}
+function openModal(){
+  $("modal").hidden = false;
+  document.body.style.overflow = "hidden";
+  renderModal();
+}
+function closeModal(){
+  $("modal").hidden = true;
+  document.body.style.overflow = "";
+  const cf = $("modal-window").querySelector(".confetti");
+  if(cf) cf.remove();
+}
+function renderModal(){
+  const res = lastResults[0], c = cardById(res.id), o = state.owned[res.id];
+  const aura = c.rarity === "N" ? "" : " aura";
+  const banner = c.rarity === "SSR" ? '<div class="rare-banner ssr">✦ 传 世 ✦</div>' :
+                 c.rarity === "SR"  ? '<div class="rare-banner sr">典 藏</div>' : "";
+  $("modal-window").className = "modal-window" + (c.rarity === "SSR" ? " ssr" : c.rarity === "SR" ? " sr" : "");
+  $("modal-window").innerHTML =
+    '<div class="modal-rays"></div>' + confettiHTML(c.rarity) + banner +
+    '<div class="modal-head"><h2>获得非遗卡</h2>' +
+    '<button class="modal-close" id="m-x">收起 ✕</button></div>' +
+    '<div class="modal-stage"><div class="modal-grid">' +
+      '<div class="gcard r-'+c.rarity+aura+'">' +
+        '<span class="rr">'+c.rarity+' '+RARITY_CN[c.rarity]+'</span>' + (res.isNew ? '<span class="new">新</span>' : '') +
+        '<div class="motif">'+motif(c)+'</div>' +
+        '<b>'+esc(c.name)+'</b><span class="cat">'+esc(c.cat)+' · No.'+String(c.no).padStart(3,"0")+'</span>' +
+        '<div class="peek">'+esc(c.fact)+'</div>' +
+        '<span class="no">持有 '+o.count+'</span></div>' +
+    '</div>'+lessonHTML(c)+'</div>' +
+    '<div class="modal-actions"><button class="btn main" id="m-1">再抽一次</button>' +
+    '<button class="btn ghost" id="m-close">收起</button></div>';
+  $("m-x").addEventListener("click", closeModal);
+  $("m-close").addEventListener("click", closeModal);
+  $("m-1").addEventListener("click", draw);
+}
+function openDetailModal(c){
+  $("modal").hidden = false;
+  document.body.style.overflow = "hidden";
+  $("modal-window").className = "modal-window";
+  $("modal-window").innerHTML =
+    '<div class="modal-rays"></div>' +
+    '<div class="modal-head"><h2>非遗卡详情</h2><button class="modal-close" id="m-x">收起 ✕</button></div>' +
+    '<div class="modal-stage"><div class="modal-grid">' +
+      '<div class="gcard r-'+c.rarity+'"><span class="rr">'+c.rarity+' '+RARITY_CN[c.rarity]+'</span>' +
+      '<div class="motif">'+motif(c)+'</div><b>'+esc(c.name)+'</b>' +
+      '<span class="cat">'+esc(c.cat)+' · No.'+String(c.no).padStart(3,"0")+'</span>' +
+      '<div class="peek">'+esc(c.fact)+'</div><span class="no">持有 '+state.owned[c.id].count+'</span></div>' +
+    '</div>'+lessonHTML(c)+'</div>' +
+    '<div class="modal-actions"><button class="btn ghost" id="m-close">收起</button></div>';
+  $("m-x").addEventListener("click", closeModal);
+  $("m-close").addEventListener("click", closeModal);
+}
+$("modal-backdrop").addEventListener("click", closeModal);
+document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("modal").hidden) closeModal(); });
+function updateInfo(){
+  const n = Object.keys(state.owned).length;
+  $("pt-count").textContent = n;
+  $("info-owned").textContent = n;
+  $("info-draws").textContent = state.draws;
+  $("info-bar").style.width = (n/CARDS.length*100) + "%";
+}
+$("pack-btn").addEventListener("click", draw);
+$("stage").addEventListener("click", e => { if(e.target === $("stage")) draw(); });
+$("pull1").addEventListener("click", draw);
+$("btn-history").addEventListener("click", () => {
+  const box = $("history-slot"); box.hidden = !box.hidden;
+  if(box.hidden) return;
+  box.style.cssText = "border-top:1px dashed var(--line);margin-top:10px;padding-top:10px;max-height:150px;overflow:auto";
+  box.innerHTML = state.history.length
+    ? state.history.slice(0,20).map((h,i) => '<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;color:var(--muted)"><span><b style="color:var(--red)">'+h.rarity+'</b> · '+esc(h.name)+'</span><span>第 '+(state.draws-i)+' 抽</span></div>').join("")
+    : '<div style="font-size:12px;color:var(--dim)">还没有抽卡记录</div>';
+});
+function renderZukan(){
+  const n = Object.keys(state.owned).length;
+  $("z-progress").textContent = "已收集 " + n + " / " + CARDS.length;
+  $("z-bar").style.width = (n/CARDS.length*100) + "%";
+  const list = CARDS.filter(c => zFilter === "all" || state.owned[c.id]);
+  $("z-grid").innerHTML = list.map(c => {
+    const o = state.owned[c.id];
+    return '<div class="gcard z-card '+(o?'r-'+o.best:'locked')+'" data-id="'+c.id+'">' +
+      (o ? '<span class="rr">'+o.best+'</span>' : '') +
+      '<div class="motif">'+(o ? motif(c) : '<svg viewBox="0 0 120 120"><text x="60" y="72" text-anchor="middle" font-size="42" fill="#c9bba3" font-family="Songti SC,serif">?</text></svg>')+'</div>' +
+      '<b>'+(o ? esc(c.name) : '未解锁')+'</b>' +
+      '<span class="cat">'+(o ? esc(c.cat)+' · No.'+String(c.no).padStart(3,"0") : '拆卡包获得')+'</span>' +
+      '<div class="peek">'+(o ? esc(c.fact) : '')+'</div></div>';
+  }).join("");
+  $("z-grid").querySelectorAll(".z-card").forEach(el => el.addEventListener("click", () => {
+    const c = cardById(el.dataset.id);
+    if(!state.owned[c.id]) return;
+    openDetailModal(c);
+  }));
+}
+$("z-filter").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+  zFilter = b.dataset.f;
+  $("z-filter").querySelectorAll("button").forEach(x => x.classList.toggle("on", x===b));
+  renderZukan();
+}));
+function openConfirm(){ $("confirm").hidden = false; document.body.style.overflow = "hidden"; }
+function closeConfirm(){ $("confirm").hidden = true; document.body.style.overflow = ""; }
+function resetAll(){
+  localStorage.removeItem(STORE_KEY);
+  state = loadState(); zDetail = null; lastResults = []; closeModal(); closeConfirm();
+  packId = "all"; renderPacks();
+  $("history-slot").hidden = true; updateInfo(); renderZukan(); setView("gacha");
+  toast("已清空全部收集数据，可以重新开始了");
+}
+$("top-reset").addEventListener("click", openConfirm);
+$("btn-reset").addEventListener("click", openConfirm);
+$("cf-no").addEventListener("click", closeConfirm);
+$("cf-yes").addEventListener("click", resetAll);
+$("cf-backdrop").addEventListener("click", closeConfirm);
+document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("confirm").hidden) closeConfirm(); });
+sparkleBurst(); renderPacks(); updateInfo(); renderZukan();
+</script>
+</body>
+</html>
