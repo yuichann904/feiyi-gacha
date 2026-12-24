@@ -26,7 +26,6 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
-          exclude_assets: '.github/**,.gitignore,sync.py,server.py,__pycache__/**'
 
   deploy:
     environment:
