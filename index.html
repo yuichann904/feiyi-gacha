@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>非遗盲盒 · 专题05</title>
+<title>非遗盲盒 · 非遗文化收藏</title>
 <style>
 :root{
   --bg:#f4eddf; --panel:#fffcf5; --panel2:#f9f2e4;
@@ -115,6 +115,11 @@ body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line
 .modal-backdrop{position:fixed;inset:0;background:rgba(28,21,15,.58);backdrop-filter:blur(7px);animation:fadeIn .38s cubic-bezier(.16,1,.3,1) both}
 .modal-window{position:relative;max-width:620px;width:100%;background:var(--bg);border:1px solid rgba(184,137,60,.45);border-radius:10px;padding:22px 26px 22px;box-shadow:0 28px 80px rgba(0,0,0,.34);animation:modalIn .58s cubic-bezier(.16,1,.3,1) both;overflow:hidden;will-change:transform,opacity}
 .modal-window::before{content:"";position:absolute;inset:7px;border:1px solid rgba(166,48,36,.2);pointer-events:none}
+.modal-window.unfurl{animation:scrollUnfurl .62s cubic-bezier(.16,1,.3,1) both}
+.scroll-rod{position:absolute;top:0;bottom:0;width:9px;z-index:8;pointer-events:none;background:linear-gradient(90deg,#7d5529,#d9b473 45%,#6e4a22);box-shadow:0 0 10px rgba(60,40,15,.3)}
+.scroll-rod.l{left:0}.scroll-rod.r{right:0}
+.scroll-rod::before,.scroll-rod::after{content:"";position:absolute;left:-3px;width:15px;height:12px;border-radius:3px;background:linear-gradient(90deg,#b8893c,#e6c98b,#9c6e1e)}
+.scroll-rod::before{top:0}.scroll-rod::after{bottom:0}
 .modal-rays{position:absolute;left:50%;top:110px;width:720px;height:720px;transform:translate(-50%,-50%);
   background:repeating-conic-gradient(from 0deg,rgba(184,137,60,.22) 0deg 6deg,transparent 6deg 15deg);
   -webkit-mask-image:radial-gradient(circle,rgba(0,0,0,.9) 8%,transparent 55%);
@@ -126,21 +131,17 @@ body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line
 .modal-close:hover{color:var(--red);border-color:var(--red)}
 .modal-stage{position:relative;z-index:2;display:grid;place-items:center;gap:12px;perspective:900px}
 .modal-grid{display:grid;grid-template-columns:232px;justify-content:center;width:100%}
-.modal-grid .gcard{cursor:pointer;animation:cardReveal .68s cubic-bezier(.16,1,.3,1) .12s both;will-change:transform,opacity}
+.modal-grid .gcard{cursor:pointer;animation:cardReveal .68s cubic-bezier(.16,1,.3,1) .22s both;will-change:transform,opacity}
 .modal-grid .motif{width:126px;height:126px}
 .modal-grid .motif svg{width:96px;height:96px}
 .modal-grid .gcard b{font-size:24px}
 .modal-grid .gcard .peek{font-size:11px;min-height:50px}
-/* 文化小课堂 */
-.lesson{position:relative;z-index:2;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;padding:16px 20px;box-shadow:0 3px 12px rgba(60,42,20,.05);animation:fadeUp .55s cubic-bezier(.16,1,.3,1) .24s both}
-.lesson-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+/* 非遗小知识 */
+.lesson{position:relative;z-index:2;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;padding:16px 20px;box-shadow:0 3px 12px rgba(60,42,20,.05);animation:fadeUp .55s cubic-bezier(.16,1,.3,1) .26s both}
+.lesson-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .lesson-top h3{font-family:var(--serif);font-size:20px;margin:0}
 .lesson-top .tag{font-size:11px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);padding:2px 9px;border-radius:3px}
-.lesson-row{margin-top:8px;font-size:13px}
-.lesson-row .label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--red);background:var(--red-t);padding:2px 8px;border-radius:3px;margin-right:8px}
-.lesson-quote{font-family:var(--serif);font-size:17px;color:var(--ink);margin:6px 0 2px}
-.lesson-src{font-size:11px;color:var(--dim)}
-.lesson-tip{font-size:12px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.lesson-body{font-size:13.5px;line-height:1.9;color:var(--ink2);text-align:justify}
 .modal-actions{position:relative;z-index:2;display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;animation:fadeUp .5s cubic-bezier(.16,1,.3,1) .32s both}
 .modal-actions .btn.main{flex:1}
 /* 抽卡瞬间光效 */
@@ -152,6 +153,11 @@ body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line
   border:2px solid rgba(184,137,60,.72);z-index:2;pointer-events:none;opacity:0}
 .pack-wave.go{animation:packWave .68s cubic-bezier(.16,1,.3,1) both}
 .pack-wave.ssr{border-color:rgba(166,48,36,.78);box-shadow:0 0 28px rgba(184,137,60,.55),inset 0 0 20px rgba(230,201,139,.35)}
+.ink-wash{position:absolute;left:50%;top:50%;width:130px;height:130px;margin:-65px 0 0 -65px;z-index:2;pointer-events:none;opacity:0;
+  border-radius:48% 52% 56% 44%/50% 46% 54% 50%;filter:blur(9px);
+  background:radial-gradient(circle at 44% 44%,rgba(38,32,26,.5),rgba(47,107,95,.22) 46%,rgba(166,48,36,.12) 66%,transparent 78%)}
+.ink-wash.go{animation:inkSpread .9s cubic-bezier(.16,1,.3,1) both}
+.ink-wash.ssr{background:radial-gradient(circle at 44% 44%,rgba(166,48,36,.42),rgba(184,137,60,.28) 46%,rgba(38,32,26,.2) 68%,transparent 80%)}
 /* 卡面流光：仅抽卡结果，图鉴不参与 */
 .gcard::after{content:"";position:absolute;inset:-40% -70%;pointer-events:none;z-index:3;
   background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.62) 50%,transparent 58%);
@@ -234,6 +240,8 @@ footer{text-align:center;font-size:11px;color:var(--dim);margin-top:22px}
 @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.3)}}
 @keyframes stageFlash{0%{opacity:0;transform:scale(.9)}28%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
 @keyframes packWave{0%{opacity:0;transform:scale(.55)}25%{opacity:.85}100%{opacity:0;transform:scale(3.1)}}
+@keyframes inkSpread{0%{opacity:0;transform:scale(.25) rotate(-14deg)}18%{opacity:.92}100%{opacity:0;transform:scale(4.4) rotate(16deg)}}
+@keyframes scrollUnfurl{0%{opacity:.5;clip-path:inset(0 48% 0 48%);transform:scaleY(.96)}100%{opacity:1;clip-path:inset(0 0 0 0);transform:scaleY(1)}}
 @keyframes cardSweep{0%{opacity:0;transform:translateX(-70%)}18%{opacity:1}100%{opacity:0;transform:translateX(70%)}}
 @keyframes cardSweepLoop{0%{opacity:0;transform:translateX(-70%)}12%{opacity:.85}45%,100%{opacity:0;transform:translateX(70%)}}
 @keyframes cardRevealSR{0%{opacity:0;transform:translateY(28px) scale(.9) rotateX(12deg)}65%{opacity:1;transform:translateY(-3px) scale(1.02) rotateX(0)}100%{opacity:1;transform:translateY(0) scale(1) rotateX(0)}}
@@ -253,11 +261,11 @@ footer{text-align:center;font-size:11px;color:var(--dim);margin-top:22px}
 <div class="wrap">
   <header class="top">
     <div class="logo">
-      <div class="seal">专题<br>五</div>
-      <div><b>非遗<em>盲盒</em></b><small>文化自信与 AI 文化传播创新</small></div>
+      <div class="seal">非<br>遗</div>
+      <div><b>非遗<em>盲盒</em></b><small>三十六种非遗文化收藏</small></div>
     </div>
     <div class="top-right">
-      <div class="pt-chip"><span class="coin">藏</span><b id="pt-count">0</b><small>/ 108 已收集</small></div>
+      <div class="pt-chip"><span class="coin">藏</span><b id="pt-count">0</b><small>/ 36 已收集</small></div>
       <button class="nav-pill" id="top-go-zukan">图鉴</button>
       <button class="reset-top" id="top-reset" title="清除全部收集数据，从头再来">重来</button>
     </div>
@@ -270,12 +278,13 @@ footer{text-align:center;font-size:11px;color:var(--dim);margin-top:22px}
 
   <main class="view" id="view-gacha">
     <div class="packs" id="packs"></div>
-    <p class="lead">拆开卡包，收集 <b>108 种非遗文化卡</b>。每抽必出新卡，附文化小知识与课程原句。</p>
+    <p class="lead">拆开卡包，收集 <b>36 种非遗文化卡</b>。每抽必出新卡，附非遗小知识。</p>
     <section class="stage" id="stage">
       <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
       <div class="rays"></div>
       <div class="halo"></div>
       <div class="sparkles" id="sparkles"></div>
+      <div class="ink-wash" id="ink-wash"></div>
       <div class="stage-flash" id="stage-flash"></div>
       <div class="pack-wave" id="pack-wave"></div>
       <button class="pack-btn" id="pack-btn" aria-label="拆开卡包">
@@ -296,18 +305,18 @@ footer{text-align:center;font-size:11px;color:var(--dim);margin-top:22px}
           <text x="75" y="109" text-anchor="middle" font-size="21" font-family="Songti SC,serif" font-weight="700" fill="#a63024">藏</text>
           <path d="M50 46c0-20 50-20 50 0" fill="none" stroke="#e6c98b" stroke-width="3"/>
           <text x="75" y="79" text-anchor="middle" font-size="9" letter-spacing="3" fill="#f7ead0" font-family="Songti SC,serif">非遗图鉴</text>
-          <text x="75" y="156" text-anchor="middle" font-size="10" letter-spacing="2" fill="#f7ead0" font-family="Songti SC,serif">专题五</text>
+          <text x="75" y="156" text-anchor="middle" font-size="10" letter-spacing="2" fill="#f7ead0" font-family="Songti SC,serif">三十六藏</text>
         </svg>
       </button>
     </section>
 
     <div class="info-card">
       <div class="info-row">
-        <p>已收集 <b id="info-owned">0</b> / 108 种 · 累计拆包 <b id="info-draws">0</b> 次</p>
+        <p>已收集 <b id="info-owned">0</b> / 36 种 · 累计拆包 <b id="info-draws">0</b> 次</p>
         <div class="row"><button class="link" id="btn-history">抽卡记录 ›</button><button class="link" id="btn-go-zukan">图鉴 ›</button></div>
       </div>
       <div class="progress"><i id="info-bar"></i></div>
-      <div class="odds"><span class="o-ssr">SSR 4 张</span><span class="o-sr">SR 12 张</span><span class="o-r">R 32 张</span><span class="o-n">N 60 张</span><span style="color:var(--dim)">必出未收藏 · 稀有度按文化价值与出处完整度</span></div>
+      <div class="odds"><span class="o-ssr">SSR 4 张</span><span class="o-sr">SR 8 张</span><span class="o-r">R 12 张</span><span class="o-n">N 12 张</span><span style="color:var(--dim)">必出未收藏 · 稀有度按文化价值与出处完整度</span></div>
       <div id="history-slot" hidden></div>
     </div>
   </main>
@@ -315,7 +324,7 @@ footer{text-align:center;font-size:11px;color:var(--dim);margin-top:22px}
   <main class="view" id="view-zukan" hidden>
     <div class="z-box">
       <h2>非遗图鉴</h2>
-      <p class="muted" id="z-progress" style="margin:0;color:var(--muted);font-size:12px">已收集 0 / 108</p>
+      <p class="muted" id="z-progress" style="margin:0;color:var(--muted);font-size:12px">已收集 0 / 36</p>
       <div class="progress"><i id="z-bar" style="width:0%"></i></div>
       <div class="zbar">
         <div class="seg" id="z-filter"><button data-f="all" class="on">全部</button><button data-f="own">已收集</button></div>
@@ -326,7 +335,7 @@ footer{text-align:center;font-size:11px;color:var(--dim);margin-top:22px}
     </div>
   </main>
 
-  <footer>《新时代中国特色社会主义理论与实践》 · 专题五 文化自信与 AI 文化传播创新</footer>
+  <footer>一纸一纹，皆是传承</footer>
 </div>
 
 <div class="dock">
@@ -347,7 +356,7 @@ footer{text-align:center;font-size:11px;color:var(--dim);margin-top:22px}
   <div class="modal-backdrop" id="cf-backdrop"></div>
   <div class="confirm-card">
     <h3>从头再来？</h3>
-    <p>将清空本机全部收集进度与抽卡记录，回到 0 / 108，清空后无法恢复。</p>
+    <p>将清空本机全部收集进度与抽卡记录，回到 0 / 36，清空后无法恢复。</p>
     <div class="confirm-actions">
       <button class="btn ghost" id="cf-no">取消</button>
       <button class="btn main" id="cf-yes">确认清空</button>
@@ -357,177 +366,78 @@ footer{text-align:center;font-size:11px;color:var(--dim);margin-top:22px}
 <div class="toast" id="toast" hidden></div>
 
 <script>
-/* 课程原句全部逐字取自《专题05_文化自信与AI 文化传播创新.pptx》 */
-const QUOTES = [
-  { t:"文化兴国运兴，文化强民族强", s:"PPT 第 8 页 · 原文", tip:"文化自信是根：文化兴则国运兴，非遗的活态延续正是主体性的具体体现。" },
-  { t:"自信而开放：既讲清自己，也听得进别人。", s:"PPT 第 8 页 · 文化自信的边界", tip:"自信不是排外也不是虚无，讲清自己的技艺与来历，同时交流互鉴。" },
-  { t:"创新创造是文化的生命所在，是文化的本质特征。", s:"PPT 第 17 页 · 放大器与压平器", tip:"数字化不是把传统封存，而是为新的表达与创造打开空间。" },
-  { t:"让收藏在博物馆里的文物、陈列在广阔大地上的遗产、书写在古籍里的文字都活起来", s:"PPT 第 16 页 · 原文", tip:"「活起来」是数字非遗的目标：从静态陈列走向可感、可用的现场。" },
-  { t:"三维扫描：毫米级记录器型、纹样与残损，为修复留底账。", s:"PPT 第 16 页 · 非遗数字化技术栈", tip:"第一步不是加特效，而是把不可见的经验与细节转成可复现的数据。" },
-  { t:"动作捕捉：记录身段、手势与节奏，让「口传心授」可以回放。", s:"PPT 第 16 页 · 非遗数字化技术栈", tip:"技艺类非遗的关键在身体经验，记录动作才能留住师徒相授的细节。" },
-  { t:"数字孪生：为古建与遗址建立可计算的镜像，支持监测推演。", s:"PPT 第 16 页 · 非遗数字化技术栈", tip:"营造类遗产需要长期监测与推演，数字镜像是保护与研究的工具。" },
-  { t:"VR 复原：让观众进入历史场景，把「参观」变成「在场」。", s:"PPT 第 16 页 · 非遗数字化技术栈", tip:"传播方式变了，人与文化的关系也从旁观变成沉浸式的在场。" },
-  { t:"保护第一，但活态传承才是真保护", s:"PPT 第 21 页 · 四种说法辨析", tip:"保护不等于封存：有人继续做、继续用、继续教，传统才真正活着。" },
-  { t:"技术不中立：数据与目标函数都含价值", s:"PPT 第 21 页 · 四种说法辨析", tip:"收录哪些非遗、按什么排序，本身就是价值选择，不能交给工具自行决定。" },
-  { t:"到达不等于认同，刷屏也可能是反噬", s:"PPT 第 21 页 · 四种说法辨析", tip:"传播看的不是曝光量，而是是否真正被理解、被记住、被认同。" },
-  { t:"生成可以自动，判断不能自动", s:"PPT 第 21 页 · 四种说法辨析", tip:"内容生产可以借力技术，文化判断与价值把关必须由人完成。" },
-  { t:"技术可生成内容，不能生成判断，把关权不能外包。", s:"PPT 第 27 页 · 三个关键词「价值」", tip:"价值引领是魂：把「根脉」讲准，把「价值」守住，技术才能为文化所用。" },
-  { t:"自信来自文化主体性，来自三种文化的整体。", s:"PPT 第 27 页 · 三个关键词「根脉」", tip:"从一件具体非遗出发，理解中华优秀传统文化、革命文化与社会主义先进文化的整体。" },
-  { t:"传播的终点不是发布而是被理解，要精准、分众、可译。", s:"PPT 第 27 页 · 三个关键词「抵达」", tip:"讲清一项技艺的来历与含义，才谈得上有文化抵达。" },
-  { t:"把静态展陈变成可交互的现场", s:"PPT 第 17 页 · 技术放大了什么", tip:"技术放大了表达力：展柜里的物件可以变成能点、能听、能参与的体验。" },
-  { t:"把方言、唱腔、工序记录成数据", s:"PPT 第 17 页 · 技术放大了什么", tip:"声音与工序一旦被记录，就有机会被检索、学习与传承下去。" },
-  { t:"把地方性知识接入全球检索", s:"PPT 第 17 页 · 技术放大了什么", tip:"地方性知识被看见，是文化平等交流的前提。" },
-  { t:"把一次展演变成可持续运营的 IP", s:"PPT 第 17 页 · 技术放大了什么", tip:"从一次性演出走向持续运营，才能让手艺人有稳定回报。" },
-  { t:"核心价值观是一个民族赖以维系的精神纽带，是一个国家共同的思想道德基础。", s:"PPT 第 12 页 · 原文", tip:"价值引领是魂：文化载体背后，是共同的价值追求与精神纽带。" },
-  { t:"讲好中国故事、传播好中国声音", s:"PPT 第 25 页 · 增强传播力影响力", tip:"每件非遗都是可讲的中国故事，关键是以理服人、以情动人、以我为主、融通中外。" }
-];
-/* 8 类非遗，共 108 张；每类配对应 PPT 原句，按卡序轮换 */
+/* 8 类非遗，共 36 张；brief 为卡面摘要，detail 为「非遗小知识」正文 */
 const CATS = [
-  { name:"器物", motif:"qinghua", q:[4,3,2,9] },
-  { name:"纹样", motif:"dunhuang", q:[8,17,2,13] },
-  { name:"技艺", motif:"jianzhi", q:[5,16,8,12] },
-  { name:"戏曲", motif:"piying", q:[7,18,16,15] },
-  { name:"建筑", motif:"sunmao", q:[6,3,8,14] },
-  { name:"礼乐", motif:"bianzhong", q:[16,15,18,20] },
-  { name:"民俗", motif:"miaoxiu", q:[3,13,20,19] },
-  { name:"书画", motif:"shufa", q:[3,12,19,2] }
+  { name:"器物", motif:"qinghua" },
+  { name:"纹样", motif:"dunhuang" },
+  { name:"技艺", motif:"jianzhi" },
+  { name:"戏曲", motif:"piying" },
+  { name:"建筑", motif:"sunmao" },
+  { name:"礼乐", motif:"bianzhong" },
+  { name:"民俗", motif:"miaoxiu" },
+  { name:"书画", motif:"shufa" }
 ];
 const PACKS = [{id:"all",name:"全部"}].concat(CATS.map((c,i)=>({id:"c"+i,name:c.name})));
 const RAW = [
-  // 器物 15
-  ["青花瓷","器物","以钴料在瓷胎绘纹，罩透明釉高温一次烧成"],
-  ["龙泉青瓷","器物","釉色如梅子青、粉青，以厚釉多次施釉著称"],
-  ["景德镇手工制瓷","器物","拉坯、利坯、施釉、画坯分工细密，工序繁复"],
-  ["宜兴紫砂壶","器物","用紫砂泥拍身筒成型，不施釉而重泥色肌理"],
-  ["德化白瓷","器物","胎釉洁白温润，素有「中国白」之誉"],
-  ["钧瓷","器物","窑变釉色自然天成，有「入窑一色，出窑万彩」之说"],
-  ["汝瓷","器物","天青釉色温润，开片如蟹爪细纹"],
-  ["定瓷","器物","白釉刻花、印花精细，芒口常以铜扣镶边"],
-  ["漆器髹饰","器物","以天然大漆多层髹涂，打磨推光成器"],
-  ["螺钿漆器","器物","将贝壳薄片镶嵌于漆面，随光线流转变色"],
-  ["景泰蓝","器物","铜胎掐丝填珐琅釉，再经烧蓝、磨光、镀金"],
-  ["花丝镶嵌","器物","以金银细丝编焊成纹，嵌以珠玉"],
-  ["玉器琢磨","器物","相玉取料、砣雕成形，讲究因材施艺"],
-  ["青铜铸造","器物","陶范合范浇铸，纹饰常见饕餮纹与云雷纹"],
-  ["琉璃烧制","器物","以石英砂等熔炼成器，博山琉璃久负盛名"],
-  // 纹样 14
-  ["敦煌藻井","纹样","窟顶层层叠涩的方形装饰，集莲花、飞天、卷草于一体"],
-  ["苗绣","纹样","以破线绣、锁绣等针法记录族群迁徙与神话记忆"],
-  ["云锦","纹样","南京织造，用金银线「妆花」织出华美纹样"],
-  ["蜀锦","纹样","成都织锦，经纬显花，历史可溯至汉代"],
-  ["宋锦","纹样","苏州织造，配色典雅，多用于书画装裱"],
-  ["缂丝","纹样","「通经断纬」逐色织就，花纹如雕镂"],
-  ["壮锦","纹样","以棉麻为经、丝线为纬，几何纹样鲜明"],
-  ["黎锦","纹样","海南黎族织锦，人形纹与蛙纹承载族群记忆"],
-  ["西兰卡普","纹样","土家织锦，反面挑织，色彩浓烈、图案对称"],
-  ["蓝印花布","纹样","以豆浆防染、靛蓝浸染，呈现清雅蓝白纹样"],
-  ["蜡染","纹样","以蜂蜡绘防染纹，浸靛后自然形成冰裂纹"],
-  ["夹缬","纹样","木板夹持防染，形成对称工整的花纹"],
-  ["团花剪纸纹","纹样","多次对折剪成圆形对称花纹，多用于节庆张贴"],
-  ["木版年画纹","纹样","木版套色印制，门神、灶王与吉庆题材为主"],
-  // 技艺 15
-  ["剪纸","技艺","以剪、刻技法在纸上镂空造型，常见于窗花与节俗"],
-  ["皮影戏","技艺","兽皮镂雕成影人，以灯影配唱腔演绎故事"],
-  ["榫卯","技艺","木构件凹凸咬合连接，不用钉胶而稳固耐用"],
-  ["宣纸制作","技艺","青檀皮与沙田稻草经蒸煮、舂捣、捞纸成幅"],
-  ["竹编","技艺","剖竹成篾，经纬交织编成器用与摆件"],
-  ["柳编","技艺","以柳条编织筐篮，柔韧耐用、就地取材"],
-  ["草编","技艺","以蒲草、麦秆编成席、帽与日用器物"],
-  ["苏绣","技艺","针法细腻，劈丝配色讲究平、齐、细、密"],
-  ["湘绣","技艺","以掺针见长，狮虎题材生动传神"],
-  ["粤绣","技艺","善用金线与孔雀羽线，构图饱满热烈"],
-  ["蜀绣","技艺","针脚工整，以晕针、滚针等针法著称"],
-  ["手工制茶","技艺","采青、萎凋、杀青、揉捻、干燥，造就各地茶香"],
-  ["手工造纸","技艺","抄纸、压榨、揭纸，留住植物纤维的自然肌理"],
-  ["活字印刷","技艺","反字单字排版，刷墨覆纸拓印成文"],
-  ["风筝制作","技艺","扎、糊、绘、放四艺，讲究骨架与风力平衡"],
-  // 戏曲 13
-  ["京剧","戏曲","唱念做打兼具，脸谱与行当程式鲜明"],
-  ["昆曲","戏曲","曲词典雅、水磨腔婉转，被誉为「百戏之祖」"],
-  ["越剧","戏曲","唱腔柔美清丽，多演绎才子佳人题材"],
-  ["豫剧","戏曲","唱腔铿锵质朴，流行于中原地区"],
-  ["黄梅戏","戏曲","曲调明快流畅，生活气息浓厚"],
-  ["川剧变脸","戏曲","以扯脸、抹脸等技法瞬间变换面部妆容"],
-  ["秦腔","戏曲","高亢激越，梆子击节，西北特色鲜明"],
-  ["评剧","戏曲","念白贴近口语，擅演市井生活"],
-  ["河北梆子","戏曲","唱腔高亢悲壮，梆子伴奏节奏鲜明"],
-  ["湘剧","戏曲","融合高腔、低牌子与弹腔，剧目丰富"],
-  ["木偶戏","戏曲","以提线、杖头、布袋等方式操纵木偶表演"],
-  ["相声","戏曲","说学逗唱兼具，以包袱与对话见长"],
-  ["苏州评弹","戏曲","评话与弹词合称，琵琶三弦伴奏说唱"],
-  // 建筑 12
-  ["斗拱","建筑","斗拱层叠出挑，承托屋檐并传递荷载"],
-  ["故宫古建筑营造","建筑","中轴对称、木构框架，斗拱与彩画相配"],
-  ["福建土楼","建筑","夯土围合聚族而居，兼具防御与通风"],
-  ["徽派民居","建筑","粉墙黛瓦马头墙，以天井采光排水"],
-  ["苏州园林","建筑","叠山理水、移步换景，讲究虽由人作、宛自天开"],
-  ["侗族鼓楼","建筑","全木榫卯层层收分，为村寨议事集会之所"],
-  ["吊脚楼","建筑","依山就势架空立柱，适应坡地与潮湿气候"],
-  ["蒙古包","建筑","毡帐穹顶、木架可拆装，便于游牧迁徙"],
-  ["四合院","建筑","院落围合、长幼有序，体现传统居住礼制"],
-  ["石库门","建筑","中西合璧的里弄住宅，石框大门与天井并存"],
-  ["碉楼","建筑","夯土或砖石砌筑，兼具居住与瞭望防御"],
-  ["廊桥","建筑","桥屋一体，既通行又遮风避雨"],
-  // 礼乐 13
-  ["编钟","礼乐","青铜甬钟成套悬挂，一钟双音可旋宫转调"],
-  ["古琴","礼乐","七弦十三徽，音色清微淡远，讲究弦外之音"],
-  ["琵琶","礼乐","四弦梨形，轮指与扫拂表现力丰富"],
-  ["二胡","礼乐","两弦弓拉，音色近人声，最擅抒情"],
-  ["唢呐","礼乐","双簧铜管，音色嘹亮，多用于婚丧仪仗"],
-  ["古筝","礼乐","多弦柱码，义甲拨弦，余韵悠长"],
-  ["锣鼓","礼乐","鼓点与锣钹的节奏支撑戏曲与节庆"],
-  ["昆曲曲牌","礼乐","依曲牌填词，宫调与板式有严谨规范"],
-  ["蒙古族长调","礼乐","音域宽广、拖腔悠长，歌咏草原与牧歌"],
-  ["侗族大歌","礼乐","多声部无伴奏合唱，和声模拟自然声响"],
-  ["花儿","礼乐","西北民歌，即兴对唱，曲调高亢舒展"],
-  ["秧歌","礼乐","鼓点相伴、队形变换，是节庆群众舞蹈"],
-  ["龙舞","礼乐","多节龙身随节奏翻腾，祈愿风调雨顺"],
-  // 民俗 13
-  ["春节年俗","民俗","贴春联、守岁、拜年，辞旧迎新"],
-  ["元宵灯会","民俗","张灯结彩、猜灯谜，月圆人团圆"],
-  ["清明踏青","民俗","扫墓祭祖与踏青插柳并行"],
-  ["端午龙舟","民俗","竞渡纪念屈原，兼有祈福驱疫之意"],
-  ["七夕乞巧","民俗","穿针乞巧，祈愿心灵手巧"],
-  ["中秋赏月","民俗","祭月、分月饼，寄托团圆之和"],
-  ["重阳登高","民俗","登高插茱萸、敬老祈寿"],
-  ["庙会","民俗","集市、社火与戏曲汇演融于一体"],
-  ["社火","民俗","高跷、旱船、脸谱巡游，迎春祈年"],
-  ["传统婚俗","民俗","纳采、迎亲、合卺，礼数连贯"],
-  ["面点技艺","民俗","擀、包、蒸、烙，面食花样各地不同"],
-  ["茶饮礼俗","民俗","客来敬茶，以茶待人表达礼数"],
-  ["二十四节气","民俗","顺时而作，是农事与生活节律的依据"],
-  // 书画 13
-  ["楷书","书画","横平竖直、结构端庄，法度严谨"],
-  ["行书","书画","笔势连带、行而不草，兼顾可读与流畅"],
-  ["篆刻","书画","以刀代笔刻石成印，朱白相映"],
-  ["山水画","书画","以皴法表现山石肌理，讲究意境与留白"],
-  ["花鸟画","书画","工笔与写意并行，借物抒情"],
-  ["人物画","书画","以线描立骨，追求形神兼备"],
-  ["杨柳青年画","书画","半印半绘，线条工整、设色明丽"],
-  ["桃花坞年画","书画","木版套色，构图饱满、题材吉祥"],
-  ["壁画","书画","以矿物颜料绘于壁面，记录礼仪与生活"],
-  ["唐卡","书画","布面彩绘、矿物颜料，题材多为宗教与历史"],
-  ["套色木刻","书画","分版刻制、逐色套印，兼具刀味与木味"],
-  ["扇面书画","书画","于折扇团扇上书画，尺幅小而意趣足"],
-  ["碑帖传拓","书画","覆纸捶拓碑刻，以墨色留存书迹与纹样"]
+  // 器物 5
+  ["青花瓷","器物","以钴料在瓷胎绘纹，罩透明釉高温一次烧成","青花瓷以含氧化钴的青料在素坯上绘画，再罩透明釉经约 1300℃ 高温一次烧成，白地蓝花、色泽清雅。元代趋于成熟、明清达到鼎盛，纹样常见缠枝莲、云龙与山水人物，既作日用器皿，也曾远销海外成为中华文化的重要标识。如今三维扫描与纹样数据库为古瓷留底，也让当代匠人能在传统器型上继续创作。"],
+  ["龙泉青瓷","器物","釉色如梅子青、粉青，以厚釉多次施釉著称","浙江龙泉窑自宋代兴盛，青瓷以梅子青、粉青最为著名，采用多次施厚釉与还原焰烧成，釉层肥润如玉、开片细密。2009 年「龙泉青瓷传统烧制技艺」列入联合国教科文组织人类非遗代表作名录。数字化建模可记录器型曲线与釉面质感，辅助古瓷修复与当代复刻。"],
+  ["宜兴紫砂壶","器物","用紫砂泥拍身筒成型，不施釉而重泥色肌理","江苏宜兴丁蜀镇所产紫砂泥经拍身筒、镶身筒成型，不施釉，靠泥色与天然肌理取胜；胎体双气孔结构透气而不渗水，宜泡茶、越养越润。明清以来文人参与壶型设计，把诗书画印带进壶身，形成「文人壶」传统，至今仍是手艺与日用结合的代表。"],
+  ["景泰蓝","器物","铜胎掐丝填珐琅釉，再经烧蓝、磨光、镀金","景泰蓝学名铜胎掐丝珐琅：用细铜丝在铜胎上掐出花纹焊牢，逐格填入各色珐琅釉，反复烧蓝、打磨、镀金而成。因明代景泰年间盛行、釉色以蓝为主得名，成品金碧辉煌，多用于瓶、盒、屏风等陈设器，如今也进入现代文创与空间装饰。"],
+  ["青铜铸造","器物","陶范合范浇铸，纹饰常见饕餮纹与云雷纹","商周青铜器以陶范合范浇铸，器型有鼎、尊、簋、编钟等，纹饰常见饕餮纹、云雷纹，内壁铭文记录册命、赏赐与史实，是礼制与文字的重要载体。高精度三维扫描与 X 光成像，让锈蚀之下的铸造痕迹和铭文得以被读取、复原与研究。"],
+  // 纹样 5
+  ["敦煌藻井","纹样","窟顶层层叠涩的方形装饰，集莲花、飞天、卷草于一体","藻井是石窟窟顶层层向内叠涩的方形装饰，中心多为盛开的莲花，四周环绕飞天、卷草与联珠纹，甘肃敦煌莫高窟保存了大量唐宋藻井。色彩取自矿物颜料，历经千年仍鲜明。数字化采集与 VR 复原把高处的窟顶搬到眼前，观众得以细看每一层纹样。"],
+  ["苗绣","纹样","以破线绣、锁绣等针法记录族群迁徙与神话记忆","贵州、湖南等地苗族以破线绣、锁绣、挑花等针法，把迁徙路线、祖先神话与吉祥纹样绣在衣襟、背带和百褶裙上，因而有「穿在身上的史书」之称。针法与配色由一代代妇女口传心授，纹样图像建档让这些口述记忆有了可检索的档案。"],
+  ["云锦","纹样","南京织造，用金银线「妆花」织出华美纹样","南京云锦以「妆花」技法用金线、银线与彩色丝线通经断纬织造，花纹华美如天上云霞，明清长期为皇家御用织物。大花楼木机需拽花工与织手上下配合，一天仅能织出数厘米，工艺繁复；动作记录与纹样数字化正在为老艺人的手艺留档。"],
+  ["蓝印花布","纹样","以豆浆防染、靛蓝浸染，呈现清雅蓝白纹样","蓝印花布以豆浆与石灰调成防染浆，通过刻版刮印在棉布上，再入靛蓝染缸反复浸染，去浆后显出蓝白相间的花纹。江南民间多用于被面、包袱布与衣料，题材以花鸟、鱼虫和吉祥图案为主，配色质朴清雅，体现民间审美。"],
+  ["蜡染","纹样","以蜂蜡绘防染纹，浸靛后自然形成冰裂纹","蜡染以蜂蜡或枫香脂在布面绘出防染纹，浸靛蓝后煮蜡脱蜡，蜡层在浸染中自然龟裂，留下独一无二的「冰裂纹」。贵州苗族、布依族蜡染最具代表性，纹样多取材于自然与族群传说，每一幅冰裂都不可复制，显出手工的偶然之美。"],
+  // 技艺 5
+  ["剪纸","技艺","以剪、刻技法在纸上镂空造型，常见于窗花与节俗","剪纸用剪刀或刻刀在纸上镂空造型，窗花、门笺、喜花贯穿春节、婚嫁等民俗生活，2009 年列入人类非遗代表作名录。北方风格粗犷、江南细致玲珑，各地题材各有讲究；高清扫描把老纹样收进数字素材库，也为当代视觉设计提供素材。"],
+  ["皮影戏","技艺","兽皮镂雕成影人，以灯影配唱腔演绎故事","皮影戏把兽皮镂雕、着色成影人，借灯光投在影窗上，配唱腔与锣鼓演绎故事，陕西华县、河北唐山等流派各具特色，2011 年列入人类非遗代表作名录。影人雕刻与操纵手法靠师徒相授，动作捕捉与三维建模正把老艺人的身段记录下来。"],
+  ["榫卯","技艺","木构件凹凸咬合连接，不用钉胶而稳固耐用","榫卯以木构件凸出的榫头与凹入的卯眼咬合连接，不用钉胶而能承受震动与温差，见于明式家具与故宫等古建筑；燕尾榫、格肩榫、斗拱各有分工。数字孪生可模拟不同榫卯的受力与拆装顺序，用于古建修缮和工艺教学。"],
+  ["宣纸制作","技艺","青檀皮与沙田稻草经蒸煮、舂捣、捞纸成幅","安徽泾县宣纸以青檀皮和沙田稻草为原料，经浸泡、蒸煮、舂捣、加纸药、捞纸、晒纸等百余道工序成幅，质地绵韧、墨韵层次分明，素有「纸寿千年」之誉。2009 年列入人类非遗代表作名录，纸质与工艺参数的记录有助于稳定传承。"],
+  ["竹编","技艺","剖竹成篾，经纬交织编成器用与摆件","竹编把竹材剖成细篾、刮青去毛，再以经纬交织编成筐、篮、席和摆件，浙江东阳、四川青神等地技艺尤为知名。从日用器物到当代装置艺术，竹编以材料本性和编织结构展现「以竹为器」的东方智慧，也让竹材在可持续设计中重获关注。"],
+  // 戏曲 4
+  ["京剧","戏曲","唱念做打兼具，脸谱与行当程式鲜明","京剧融合徽调、汉调，并吸收昆曲、梆子等声腔，形成生旦净丑的行当体系与唱念做打的表演程式，脸谱、服饰、锣鼓经自成一格，2010 年列入人类非遗代表作名录。唱腔与身段的影像档案，让不同流派的艺术得以跨地域学习与研究。"],
+  ["昆曲","戏曲","曲词典雅、水磨腔婉转，被誉为「百戏之祖」","昆曲发源于江苏昆山，以曲词典雅、水磨腔婉转细腻见长，伴奏以曲笛为主，2001 年入选首批人类非遗代表作名录。《牡丹亭》《长生殿》等剧目至今常演常新，其文学与声腔体系也深刻影响了后世诸多剧种。"],
+  ["川剧变脸","戏曲","以扯脸、抹脸等技法瞬间变换面部妆容","川剧变脸以扯脸、抹脸、吹脸等手法，配合身段与锣鼓点瞬间更换面部妆容，用来外化人物情绪的骤变，是川剧最具辨识度的绝技之一。技法全凭演员长期基本功与舞台默契，影像分解与教学记录正帮助这一手艺稳定传下去。"],
+  ["苏州评弹","戏曲","评话与弹词合称，琵琶三弦伴奏说唱","苏州评弹是评话与弹词的总称，以苏州方言说唱，琵琶、三弦伴奏，可单人自弹自唱，也可双人搭档，书目多讲历史演义与市井人情。唱腔软糯、说表细腻，茶馆书场里至今保有固定听众，方言与书目的录音建档尤为重要。"],
+  // 建筑 5
+  ["斗拱","建筑","斗拱层叠出挑，承托屋檐并传递荷载","斗拱位于柱头与屋檐之间，由斗、拱、昂层叠出挑，既承托屋檐荷载、把力传到立柱，也标示建筑等级；山西应县木塔与故宫角楼皆以斗拱精巧著称。三维扫描能精确记录每个构件的尺寸与叠压关系，为木构修缮提供依据。"],
+  ["福建土楼","建筑","夯土围合聚族而居，兼具防御与通风","福建土楼以厚重夯土墙围合成圆形或方形聚落，底层灶厨、二层储粮、三层以上住人，兼具聚族而居、防风抗震与防御功能，中庭兼作公共活动空间。2008 年「福建土楼」列入世界文化遗产，测绘档案为夯土修缮留存了依据。"],
+  ["徽派民居","建筑","粉墙黛瓦马头墙，以天井采光排水","安徽皖南的徽派民居以粉墙黛瓦、马头墙防火防风，屋内设天井采光、通风与排水，砖雕、木雕、石雕合称「徽州三雕」。村落依山就势、枕水而建，把礼制秩序与山水环境融为一体，呈现出鲜明的地域风貌。"],
+  ["苏州园林","建筑","叠山理水、移步换景，讲究虽由人作、宛自天开","苏州园林以叠山、理水、花木与建筑共同营造步移景异的空间，讲究「虽由人作，宛自天开」，拙政园、留园是代表作，1997 年列入世界文化遗产。测绘与数字建档让假山叠石、花窗纹样和题刻细节得到长期保存。"],
+  ["侗族鼓楼","建筑","全木榫卯层层收分，为村寨议事集会之所","侗族鼓楼立于贵州、广西侗寨中心，全木榫卯层层收分、飞檐层叠，不用一钉一铆而历久不倾，是议事、集会与唱大歌的公共空间。鼓楼与风雨桥共同构成村寨的精神核心，匠人依靠口诀与现场协作完成营造。"],
+  // 礼乐 5
+  ["编钟","礼乐","青铜甬钟成套悬挂，一钟双音可旋宫转调","编钟把大小有序的青铜甬钟成套悬挂，一钟正鼓、侧鼓可敲出两个音，整套能旋宫转调。湖北随州曾侯乙编钟共 65 件，音域宽广、铭文详载乐律，见证先秦礼乐成就；声学采样与三维复原让今人得以重听两千多年前的音色。"],
+  ["古琴","礼乐","七弦十三徽，音色清微淡远，讲究弦外之音","古琴七弦十三徽，桐木面板与梓木底板共鸣，音色清微淡远，讲究散音、泛音、按音的变化与「弦外之音」。《高山》《流水》《广陵散》等曲目流传千年，2003 年列入人类非遗代表作名录，琴谱打谱至今仍在继续。"],
+  ["二胡","礼乐","两弦弓拉，音色近人声，最擅抒情","二胡以两根琴弦、马尾弓拉奏，琴筒蒙蟒皮，音色接近人声，最擅抒发细腻情绪，由民间伴奏乐器发展为独奏乐器，《二泉映月》是其代表曲目。近现代在琴码、弦材与曲目上的改良，拓宽了它的音域与表现力。"],
+  ["侗族大歌","礼乐","多声部无伴奏合唱，和声模拟自然声响","侗族大歌是贵州侗族的多声部无伴奏合唱，歌队分声部模拟蝉鸣、流水与鸟叫，歌词多为叙事、赞歌与劝世，2009 年列入人类非遗代表作名录。多轨录音把各声部的配合方式保存下来，便于教学与和声研究。"],
+  ["唢呐","礼乐","双簧铜管，音色嘹亮，多用于婚丧仪仗","唢呐以双簧哨片发声、铜管扩音，音色高亢嘹亮、穿透力强，常见于婚丧仪仗、地方戏与节庆鼓吹，一支曲子便能调动全场情绪。各地曲牌与演奏礼俗差异鲜明，是民间社会礼俗中不可替代的声音标识。"],
+  // 民俗 4
+  ["春节年俗","民俗","贴春联、守岁、拜年，辞旧迎新","春节围绕辞旧迎新与阖家团圆展开，贴春联、放爆竹、守岁、拜年、发压岁钱等习俗延续千年，是中华民族最隆重的传统节日，2024 年「春节」列入人类非遗代表作名录。年俗也随时代生长出电子红包、云拜年等新形式。"],
+  ["端午龙舟","民俗","竞渡纪念屈原，兼有祈福驱疫之意","农历五月初五端午节有赛龙舟、吃粽子、挂艾草等习俗，龙舟竞渡相传为纪念屈原，兼有祈福驱疫与社区凝聚之意，2009 年列入人类非遗代表作名录。船身装饰、鼓点节奏与划手协作共同构成一场完整的公共仪式。"],
+  ["中秋赏月","民俗","祭月、分月饼，寄托团圆之和","农历八月十五中秋以祭月、赏月、分食月饼为主要习俗，以月圆喻人圆，诗词与嫦娥传说共同塑造了团圆、和睦的文化意象。中秋与春节、清明、端午并列为中华民族四大传统节日，也是海外华人共通的情感纽带。"],
+  ["二十四节气","民俗","顺时而作，是农事与生活节律的依据","二十四节气依据太阳在黄道上的位置划分，精确反映寒暑、降水与物候变化，用来安排农事耕作和衣食起居，2016 年列入人类非遗代表作名录。「春分播种、冬至进补」等俗谚，至今仍嵌在日常生活的节律里。"],
+  // 书画 3
+  ["楷书","书画","横平竖直、结构端庄，法度严谨","楷书笔画分明、结构端庄，唐代欧阳询、颜真卿、柳公权等确立严谨法度，成为识字与书法入门的基础书体。碑帖传拓让名迹得以广为流布，高清字库与字形检索则让经典法书可以被随时临摹与查考。"],
+  ["篆刻","书画","以刀代笔刻石成印，朱白相映","篆刻以刀代笔在印石上刻出朱文或白文，讲究篆法、章法与刀法，方寸之间见笔意与气血。西泠印社等社团延续着金石传统，印章至今既是书画作品的组成部分，也是个人名号与信用的凭证。"],
+  ["山水画","书画","以皴法表现山石肌理，讲究意境与留白","山水画以披麻皴、斧劈皴等笔法表现山石肌理，借云水留白营造意境，主张「外师造化，中得心源」，宋代范宽、郭熙与元明清诸家各开面目。高清图像与色彩复原让古画的层次、题跋和鉴藏印得以细读。"]
 ];
-/* 按类别与序号确定每张卡的原句与稀有度：SSR 4 / SR 12 / R 32 / N 60 */
-const QUOTE_IDX = {};
-CATS.forEach((c,ci) => QUOTE_IDX[c.name] = c.q);
+/* 按哈希分布定稀有度：SSR 4 / SR 8 / R 12 / N 12 */
 const CARDS = RAW.map((r,i) => {
   const cat = CATS.find(c => c.name === r[1]);
-  const qs = QUOTE_IDX[r[1]];
-  return { id:"c"+i, no:i+1, name:r[0], cat:r[1], fact:r[2],
-           motif:cat.motif, quote:qs[i % qs.length], rarity:"N" };
+  return { id:"c"+i, no:i+1, name:r[0], cat:r[1], fact:r[2], detail:r[3],
+           motif:cat.motif, rarity:"N" };
 });
 (function assignRarity(){
   const order = CARDS.map((c,i) => ({i, k:((i+1)*2654435761) >>> 0})).sort((a,b)=>a.k-b.k);
-  const ranks = ["SSR","SR","R","N"], counts = [4,12,32,60]; let p = 0;
+  const ranks = ["SSR","SR","R","N"], counts = [4,8,12,12]; let p = 0;
   ranks.forEach((r,ri) => { for(let j=0;j<counts[ri];j++) CARDS[order[p++].i].rarity = r; });
 })();
 </script>
 <script>
-const STORE_KEY = "whj_feiyi_gacha_v3";
+const STORE_KEY = "whj_feiyi_gacha_v4";
 let state = loadState(), view = "gacha", packId = "all", zFilter = "all", zDetail = null;
 let lastResults = [], selectedIdx = 0;
 const $ = id => document.getElementById(id);
@@ -548,7 +458,7 @@ function rollRarity(){
   if(r < 65) return "R";
   return "N";
 }
-/* 80 套独立线稿，按卡片编号＋配色组合，保证 108 张卡两两不同 */
+/* 80 套独立线稿，按卡片编号＋配色组合，保证 36 张卡两两不同 */
 const PALETTES = [
   ["#a63024","#b8893c","#f5e7d8"],
   ["#2f6b5f","#b8893c","#e6f0ea"],
@@ -710,9 +620,10 @@ function sparkleBurst(){
 }
 function stageFx(rarity){
   const hi = rarity === "SSR" ? " ssr" : "";
-  const f = $("stage-flash"), w = $("pack-wave");
-  f.className = "stage-flash"; w.className = "pack-wave";
-  void f.offsetWidth;
+  const ink = $("ink-wash"), f = $("stage-flash"), w = $("pack-wave");
+  ink.className = "ink-wash"; f.className = "stage-flash"; w.className = "pack-wave";
+  void ink.offsetWidth;
+  ink.className = "ink-wash go" + hi;
   f.className = "stage-flash go" + hi;
   w.className = "pack-wave go" + hi;
 }
@@ -748,7 +659,7 @@ function draw(){
     fresh = pool.filter(c => !state.owned[c.id]);
     if(fresh.length) toast("本类已集齐，已切到「全部」继续出新卡");
   }
-  if(!fresh.length) toast("108 种已全部集齐！可继续抽卡，或点右上角「重来」");
+  if(!fresh.length) toast("36 种已全部集齐！可继续抽卡，或点右上角「重来」");
   const before = Object.keys(state.owned);
   const src = fresh.length ? fresh : pool;
   const byRarity = src.filter(c => c.rarity === rollRarity());
@@ -770,14 +681,9 @@ function draw(){
   openModal();
 }
 function lessonHTML(c){
-  const q = QUOTES[c.quote];
-  return '<div class="lesson"><div class="lesson-top"><h3>'+esc(c.name)+' · 文化小课堂</h3>' +
+  return '<div class="lesson"><div class="lesson-top"><h3>'+esc(c.name)+' · 非遗小知识</h3>' +
     '<span class="tag">'+esc(c.cat)+' · No.'+String(c.no).padStart(3,"0")+' · '+c.rarity+' '+RARITY_CN[c.rarity]+'</span></div>' +
-    '<div class="lesson-row"><span class="label">非遗小知识</span>'+esc(c.fact)+'</div>' +
-    '<div class="lesson-row"><span class="label">课程链接</span>' +
-    '<div class="lesson-quote">「'+esc(q.t)+'」</div>' +
-    '<div class="lesson-src">'+esc(q.s)+'</div></div>' +
-    '<div class="lesson-tip">'+esc(q.tip)+'</div></div>';
+    '<div class="lesson-body">'+esc(c.detail)+'</div></div>';
 }
 function openModal(){
   $("modal").hidden = false;
@@ -795,8 +701,9 @@ function renderModal(){
   const aura = c.rarity === "N" ? "" : " aura";
   const banner = c.rarity === "SSR" ? '<div class="rare-banner ssr">✦ 传 世 ✦</div>' :
                  c.rarity === "SR"  ? '<div class="rare-banner sr">典 藏</div>' : "";
-  $("modal-window").className = "modal-window" + (c.rarity === "SSR" ? " ssr" : c.rarity === "SR" ? " sr" : "");
+  $("modal-window").className = "modal-window unfurl" + (c.rarity === "SSR" ? " ssr" : c.rarity === "SR" ? " sr" : "");
   $("modal-window").innerHTML =
+    '<span class="scroll-rod l"></span><span class="scroll-rod r"></span>' +
     '<div class="modal-rays"></div>' + confettiHTML(c.rarity) + banner +
     '<div class="modal-head"><h2>获得非遗卡</h2>' +
     '<button class="modal-close" id="m-x">收起 ✕</button></div>' +
