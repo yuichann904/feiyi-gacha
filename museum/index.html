@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9f3e7">
+<title>非遗博物馆</title>
+<link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="ticket" viewBox="0 0 24 24"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM15 6v2m0 3v2m0 3v2M7 12h4m-2-2v4"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M3 4q4-1 9 2 5-3 9-2v15q-4-1-9 2-5-3-9-2zM12 6v15M6 8l3 1m-3 3 3 1m6-4 3-1m-3 5 3-1"/></symbol>
+<symbol id="door" viewBox="0 0 24 24"><path d="M2 8Q6 8 12 3Q18 8 22 8L20 10H4ZM4 20H20M6 10V20M18 10V20M10 20V14H14V20"/></symbol>
+</defs></svg>
+<main class="shelf" id="hall">
+<header><div class="logo"><div class="seal" aria-hidden="true">非<br>遗</div><b>非遗<span>博物馆</span></b></div>
+<nav class="tools" aria-label="馆藏"><button class="ticket" id="wallet" aria-label="查看抽卡券"><svg><use href="#ticket"/></svg><span class="word">抽卡券</span><strong id="total">0</strong></button><button class="vault" id="vault"><svg><use href="#book"/></svg>收藏</button><a class="vault" href="../gacha.html">去抽卡</a></nav>
+</header>
+<section class="hero" id="hero" aria-label="本厅展览">
+<div class="intro" id="info">
+<div class="kicker"><span id="number"></span><i></i><span id="room"></span></div>
+<div aria-live="polite"><h1 id="headline"></h1><p id="story"></p></div>
+<div class="action"><button class="entry" id="enter">开始游戏</button><span class="note"><svg><use href="#ticket"/></svg><span id="reward"></span></span></div>
+</div>
+<div class="figure"><div class="frame"><div class="art paper" id="art" role="img"></div></div>
+<span class="spark"></span><span class="caption" id="caption"></span>
+<svg class="cloud" viewBox="0 0 180 66" aria-hidden="true"><path d="M2 42h35c14 0 11-15 1-12C36 8 65 3 72 20c4-28 52-23 51 7 27-10 30 23 7 23H91c-15 0-15-21 1-21 12 0 13 15 3 15h-3m-35-9c-1-14 21-13 21-2 0 14-17 17-31 17H24m85-20c11-16-20-34-29-12M61 56h92c16 0 12-17 1-14m-52 20h75M13 56h25"/></svg>
+</div>
+</section>
+<nav class="doors" id="doors" aria-label="切换展厅"></nav>
+<footer><i class="bracket"></i>一纸一纹，皆是传承<i class="bracket"></i></footer>
+</main>
+<section id="play" hidden><div class="exbar"><button class="return" id="leave"><svg><use href="#door"/></svg>返回大厅</button><button class="ticket" id="balance">全馆抽卡券 <strong id="sum">0</strong></button></div></section>
+<dialog id="treasury" aria-labelledby="treasurename">
+<div class="exbar"><h2 id="treasurename">收藏</h2><button id="close" class="exit" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<div class="count">全馆抽卡券 <strong id="amount"></strong><span class="counter" id="counter"></span></div>
+<nav id="ledger" aria-label="各展厅奖励明细"></nav>
+<p>每个小游戏可得 6 张券，四个共 24 张；首次进入再赠 12 张，合计 36 张。抽卡页每抽消耗 1 张券，与这里显示的是同一份余额。</p>
+<a id="gacha-link" href="../gacha.html" class="entry">用券抽非遗卡</a>
+</dialog>
+<div id="tip" role="status" hidden></div>
+<script src="js/museum-rewards.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
